@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileText, Inbox, LayoutDashboard, Package, Receipt, UserCog } from "lucide-react";
+import { FileText, Inbox, LayoutDashboard, Package, Receipt, TrendingUp, UserCog } from "lucide-react";
 
 const items = [
   { href: "/admin", label: "Tổng quan", icon: LayoutDashboard },
   { href: "/admin/san-pham", label: "Sản phẩm", icon: Package },
+  { href: "/admin/dat-hang-nhieu", label: "Đặt hàng nhiều", icon: TrendingUp },
   { href: "/admin/bai-viet", label: "Bài viết", icon: FileText },
   { href: "/admin/don-hang", label: "Đơn hàng", icon: Receipt },
   { href: "/admin/lien-he", label: "Liên hệ", icon: Inbox },

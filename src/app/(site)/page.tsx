@@ -9,7 +9,7 @@ import { ZaloIcon } from "@/components/layout/FloatingContact";
 import { categories, site, telHref, zaloHref } from "@/config/site";
 import { img, photos } from "@/db/seed-data";
 import { dateVi } from "@/lib/format";
-import { listPosts, listProducts, topOrderedProducts } from "@/lib/queries";
+import { homeBoard, listPosts, listProducts } from "@/lib/queries";
 
 const categoryPhotos: Record<string, string> = {
   "rau-cu-qua": photos.vegPile,
@@ -38,7 +38,7 @@ export default async function HomePage() {
     listProducts({ featured: true, limit: 8 }),
     listProducts({ limit: 6 }),
     listPosts(3),
-    topOrderedProducts(7, 6),
+    homeBoard(6),
   ]);
 
   return (

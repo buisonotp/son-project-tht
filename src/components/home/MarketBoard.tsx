@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Product } from "@/db/schema";
-import { effectivePrice, vnd } from "@/lib/format";
+import { effectivePrice, qtyUnit, vnd } from "@/lib/format";
 
 /** "Đặt hàng nhiều tuần này": điểm nhấn của trang chủ, xếp hạng theo đơn hàng 7 ngày qua. */
 export function MarketBoard({ items }: { items: { product: Product; ordered: number }[] }) {
@@ -19,7 +19,7 @@ export function MarketBoard({ items }: { items: { product: Product; ordered: num
                 <span className="display text-xl font-bold text-turmeric tabular-nums">{i + 1}</span>
                 <span className="min-w-0">
                   <span className="block truncate font-semibold">{p.name}</span>
-                  <span className="block truncate text-[0.8rem] text-mist/60">{ordered > 0 ? `Đã đặt ${ordered} ${p.unit}` : p.origin}</span>
+                  <span className="block truncate text-[0.8rem] text-mist/60">{ordered > 0 ? `Đã đặt ${qtyUnit(ordered, p.unit)}` : p.origin}</span>
                 </span>
                 <span className="text-right font-semibold tabular-nums">
                   {vnd(price)}

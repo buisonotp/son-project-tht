@@ -106,8 +106,58 @@ export async function deleteProduct(fd: FormData) {
   const id = Number(fd.get("id"));
   const db = await getDb();
   await db.delete(schema.products).where(eq(schema.products.id, id));
+  await db.delete(schema.boardItems).where(eq(schema.boardItems.productId, id));
   revalidatePath("/", "layout");
   redirect("/admin/san-pham?deleted=1");
+}
+
+// ---------- Bảng "Đặt hàng nhiều tuần này" ----------
+const BoardInput = z.object({
+  productId: z.coerce.number({ message: "Chọn sản phẩm." }).int().positive("Chọn sản phẩm."),
+  orderedQty: z.union([z.literal(""), z.coerce.number().int("Số lượng phải là số nguyên.").min(0, "Số lượng không được âm.").max(1_000_000)]),
+  sortOrder: z.union([z.literal(""), z.coerce.number().int().min(0).max(9999)]),
+});
+
+export async function saveBoardItem(_: FormState, fd: FormData): Promise<FormState> {
+  await requireAdmin();
+  const id = Number(fd.get("id") || 0);
+  const parsed = BoardInput.safeParse(Object.fromEntries(fd));
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message };
+  const d = parsed.data;
+  const db = await getDb();
+  const [p] = await db.select({ id: schema.products.id }).from(schema.products).where(eq(schema.products.id, d.productId)).limit(1);
+  if (!p) return { error: "Sản phẩm không tồn tại." };
+  const dup = await db
+    .select({ id: schema.boardItems.id })
+    .from(schema.boardItems)
+    .where(id ? and(eq(schema.boardItems.productId, d.productId), ne(schema.boardItems.id, id)) : eq(schema.boardItems.productId, d.productId))
+    .limit(1);
+  if (dup.length) return { error: "Sản phẩm này đã có trong bảng." };
+
+  const values = { productId: d.productId, orderedQty: d.orderedQty === "" ? 0 : d.orderedQty };
+  if (id) {
+    // Để trống thứ tự khi sửa: giữ nguyên vị trí cũ
+    await db
+      .update(schema.boardItems)
+      .set(d.sortOrder === "" ? values : { ...values, sortOrder: d.sortOrder })
+      .where(eq(schema.boardItems.id, id));
+  } else {
+    // Để trống thứ tự khi thêm: đưa xuống cuối bảng
+    const all = await db.select({ s: schema.boardItems.sortOrder }).from(schema.boardItems);
+    const sortOrder = d.sortOrder === "" ? all.reduce((m, r) => Math.max(m, r.s), 0) + 1 : d.sortOrder;
+    await db.insert(schema.boardItems).values({ ...values, sortOrder, createdAt: Date.now() });
+  }
+
+  revalidatePath("/", "layout");
+  redirect("/admin/dat-hang-nhieu?saved=1");
+}
+
+export async function deleteBoardItem(fd: FormData) {
+  await requireAdmin();
+  const db = await getDb();
+  await db.delete(schema.boardItems).where(eq(schema.boardItems.id, Number(fd.get("id"))));
+  revalidatePath("/", "layout");
+  redirect("/admin/dat-hang-nhieu?deleted=1");
 }
 
 // ---------- Bài viết ----------

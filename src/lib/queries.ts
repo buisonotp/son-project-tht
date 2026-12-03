@@ -3,7 +3,7 @@ import { and, asc, desc, eq, gte, inArray, like, ne, or } from "drizzle-orm";
 import { getDb, schema } from "@/db";
 import type { OrderItem } from "@/db/schema";
 
-const { products, posts, orders } = schema;
+const { products, posts, orders, boardItems } = schema;
 
 export async function listProducts(opts: { category?: string; q?: string; featured?: boolean; limit?: number } = {}) {
   const db = await getDb();
@@ -71,6 +71,23 @@ export async function topOrderedProducts(days = 7, limit = 6) {
     }
   }
   return result;
+}
+
+/**
+ * Dữ liệu cho bảng "Đặt hàng nhiều tuần này" trên trang chủ.
+ * Nếu quản trị đã tự chọn sản phẩm thì dùng danh sách đó (bỏ sản phẩm hết hàng hoặc đã xóa),
+ * còn không thì tự xếp hạng theo đơn hàng 7 ngày qua.
+ */
+export async function homeBoard(limit = 6) {
+  const db = await getDb();
+  const rows = await db
+    .select({ product: products, ordered: boardItems.orderedQty })
+    .from(boardItems)
+    .innerJoin(products, eq(products.id, boardItems.productId))
+    .where(eq(products.inStock, true))
+    .orderBy(asc(boardItems.sortOrder), asc(boardItems.id))
+    .limit(limit);
+  return rows.length ? rows : topOrderedProducts(7, limit);
 }
 
 export async function listPosts(limit?: number) {

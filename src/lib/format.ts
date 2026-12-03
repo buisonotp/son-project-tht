@@ -28,3 +28,6 @@ export function slugify(s: string) {
 
 export const effectivePrice = (p: { price: number; salePrice: number | null }) =>
   p.salePrice && p.salePrice < p.price ? p.salePrice : p.price;
+
+/** "12 kg", còn đơn vị bắt đầu bằng số (vd "300g") thì "85 × 300g" cho dễ đọc. */
+export const qtyUnit = (qty: number, unit: string) => (/^\d/.test(unit) ? `${qty} × ${unit}` : `${qty} ${unit}`);

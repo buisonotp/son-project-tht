@@ -72,7 +72,17 @@ export const admins = sqliteTable("admins", {
   createdAt: integer("created_at").notNull(),
 });
 
+/** Danh sách tự chọn cho bảng "Đặt hàng nhiều tuần này" trên trang chủ. Trống thì tự xếp hạng theo đơn hàng. */
+export const boardItems = sqliteTable("board_items", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  productId: integer("product_id").notNull(),
+  orderedQty: integer("ordered_qty").notNull().default(0),
+  sortOrder: integer("sort_order").notNull().default(0),
+  createdAt: integer("created_at").notNull(),
+});
+
 export type Product = typeof products.$inferSelect;
+export type BoardItem = typeof boardItems.$inferSelect;
 export type Post = typeof posts.$inferSelect;
 export type Order = typeof orders.$inferSelect;
 export type Contact = typeof contacts.$inferSelect;
@@ -152,6 +162,13 @@ export const DDL = [
     email TEXT NOT NULL UNIQUE,
     name TEXT NOT NULL,
     password_hash TEXT NOT NULL,
+    created_at INTEGER NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS board_items (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    product_id INTEGER NOT NULL,
+    ordered_qty INTEGER NOT NULL DEFAULT 0,
+    sort_order INTEGER NOT NULL DEFAULT 0,
     created_at INTEGER NOT NULL
   )`,
 ];
