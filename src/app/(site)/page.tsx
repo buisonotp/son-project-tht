@@ -9,7 +9,7 @@ import { ZaloIcon } from "@/components/layout/FloatingContact";
 import { categories, site, telHref, zaloHref } from "@/config/site";
 import { img, photos } from "@/db/seed-data";
 import { dateVi } from "@/lib/format";
-import { listPosts, listProducts } from "@/lib/queries";
+import { listPosts, listProducts, topOrderedProducts } from "@/lib/queries";
 
 const categoryPhotos: Record<string, string> = {
   "rau-cu-qua": photos.vegPile,
@@ -34,12 +34,12 @@ const journey = [
 
 export default async function HomePage() {
   await connection();
-  const [featured, latest, posts] = await Promise.all([
+  const [featured, latest, posts, top] = await Promise.all([
     listProducts({ featured: true, limit: 8 }),
     listProducts({ limit: 6 }),
     listPosts(3),
+    topOrderedProducts(7, 6),
   ]);
-  const boardItems = (featured.length >= 5 ? featured : latest).slice(0, 6);
 
   return (
     <>
@@ -90,7 +90,7 @@ export default async function HomePage() {
               <Image src={img(photos.marketStall, 1400)} alt="Quầy rau củ quả tươi buổi sáng" fill priority sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
             </div>
             <div className="relative z-10 -mt-24 px-0 sm:px-8 lg:absolute lg:bottom-[-2.5rem] lg:left-[-3rem] lg:mt-0 lg:w-[25rem] lg:px-0">
-              <MarketBoard items={boardItems} />
+              <MarketBoard items={top} />
             </div>
           </div>
         </div>
@@ -157,7 +157,7 @@ export default async function HomePage() {
       <section className="mx-auto max-w-7xl px-6 py-20 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="display text-[clamp(2rem,4vw,3.2rem)] font-extrabold text-leaf">Được đặt nhiều tuần này</h2>
+            <h2 className="display text-[clamp(2rem,4vw,3.2rem)] font-extrabold text-leaf">Sản phẩm nổi bật</h2>
             <p className="mt-3 text-muted">Giá tham khảo, cập nhật theo mùa vụ. Khách sỉ vui lòng liên hệ để nhận bảng giá riêng.</p>
           </div>
           <Link href="/san-pham" className="inline-flex items-center gap-1 font-semibold text-leaf underline-offset-4 hover:underline">
