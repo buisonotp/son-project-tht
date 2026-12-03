@@ -6,7 +6,7 @@
 const DEV_SECRET = "dev-only-secret-change-me-in-production-please";
 
 export function authSecret(): Uint8Array | null {
-  const s = process.env.AUTH_SECRET;
+  const s = process.env.AUTH_SECRET?.trim();
   if (!s && process.env.NODE_ENV === "production") return null;
   return new TextEncoder().encode(s || DEV_SECRET);
 }
