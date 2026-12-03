@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/*
+ * ============ HỆ THỐNG THƯƠNG HIỆU (TẠM) ============
+ * Toàn bộ màu, font, bo góc của site nằm ở đây.
+ * Khi có bộ nhận diện chính thức, chỉ cần thay các giá trị dưới :root.
+ *
+ * leaf    – xanh lá đậm: màu chủ đạo (header, nút chính, nền tối)
+ * night   – xanh lá rất đậm: nền tối sâu (footer, bảng chợ)
+ * rice    – trắng gạo: nền trang
+ * mist    – xanh sương: nền phụ, khối nhấn nhẹ
+ * turmeric– vàng nghệ: điểm nhấn, giá, nút phụ
+ * chili   – đỏ ớt: khuyến mãi, cảnh báo
+ * ink     – chữ chính
+ */
+:root {
+  --brand-leaf: #1e4a34;
+  --brand-leaf-soft: #2f6b4c;
+  --brand-night: #10291c;
+  --brand-rice: #f6f7f2;
+  --brand-mist: #e4ece5;
+  --brand-turmeric: #f0b23a;
+  --brand-turmeric-deep: #b97c0c;
+  --brand-chili: #c23b22;
+  --brand-ink: #17231c;
+  --brand-muted: #56645b;
+  --brand-line: #d3ddd5;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 22px;
+}
+
+@theme inline {
+  --color-leaf: var(--brand-leaf);
+  --color-leaf-soft: var(--brand-leaf-soft);
+  --color-night: var(--brand-night);
+  --color-rice: var(--brand-rice);
+  --color-mist: var(--brand-mist);
+  --color-turmeric: var(--brand-turmeric);
+  --color-turmeric-deep: var(--brand-turmeric-deep);
+  --color-chili: var(--brand-chili);
+  --color-ink: var(--brand-ink);
+  --color-muted: var(--brand-muted);
+  --color-line: var(--brand-line);
+
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), sans-serif;
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--brand-rice);
+  color: var(--brand-ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tiêu đề: Bricolage hơi hẹp, đậm, khít dòng */
+.display {
+  font-family: var(--font-display-face), sans-serif;
+  font-variation-settings: "wdth" 85, "opsz" 72;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand-turmeric);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--brand-turmeric);
+  color: var(--brand-night);
+}
+
+/* Nội dung bài viết (markdown) */
+.prose-thth {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--brand-ink);
+  max-width: 68ch;
+}
+.prose-thth > * + * { margin-top: 1.1em; }
+.prose-thth h2 {
+  font-family: var(--font-display-face), sans-serif;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  margin-top: 2em;
+  font-weight: 700;
+}
+.prose-thth h3 { font-size: 1.25rem; font-weight: 700; margin-top: 1.6em; }
+.prose-thth ul { list-style: disc; padding-left: 1.3em; }
+.prose-thth ol { list-style: decimal; padding-left: 1.3em; }
+.prose-thth li + li { margin-top: 0.35em; }
+.prose-thth a { color: var(--brand-leaf); text-decoration: underline; text-underline-offset: 3px; }
+.prose-thth blockquote {
+  border-left: 4px solid var(--brand-turmeric);
+  padding: 0.25em 0 0.25em 1em;
+  color: var(--brand-muted);
+}
+.prose-thth img { border-radius: var(--radius-md); }
+.prose-thth strong { font-weight: 700; }
+
+/* Hiệu ứng duy nhất khi tải trang: bảng chợ sáng "lật" từng dòng */
+@keyframes board-row {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.board-row {
+  animation: board-row 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .board-row { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
