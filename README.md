@@ -15,7 +15,11 @@ npm run dev                  # http://localhost:3000
 Lần chạy đầu tiên tự tạo CSDL `data/thienhungthinh.db` và nạp sản phẩm, bài viết mẫu.
 
 Trang quản trị: `/admin`. Tài khoản đầu tiên lấy từ `ADMIN_EMAIL` / `ADMIN_PASSWORD` trong `.env.local`
-(nếu bỏ trống: `admin@thienhungthinh.vn` / `ThienHungThinh@2026`, **phải đổi ngay** trong mục Tài khoản).
+(khi chạy thử trên máy mà bỏ trống: `admin@thienhungthinh.vn` / `ThienHungThinh@2026`, **phải đổi ngay** trong mục Tài khoản).
+
+Khi chạy thật (`npm run build && npm start` hoặc deploy), **bắt buộc** đặt `AUTH_SECRET` và `ADMIN_PASSWORD`:
+thiếu `AUTH_SECRET` thì không đăng nhập được, thiếu `ADMIN_PASSWORD` thì không tạo tài khoản quản trị.
+Mật khẩu và khóa mặc định ở trên nằm công khai trong mã nguồn nên không bao giờ được dùng khi chạy thật.
 
 ## Cấu trúc
 

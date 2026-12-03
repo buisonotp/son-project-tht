@@ -75,9 +75,15 @@ async function init() {
   const a = await c.execute("SELECT COUNT(*) AS n FROM admins");
   if (Number(a.rows[0].n) === 0) {
     const email = (process.env.ADMIN_EMAIL ?? "admin@thienhungthinh.vn").toLowerCase();
+    const isProd = process.env.NODE_ENV === "production";
+    if (!process.env.ADMIN_PASSWORD && isProd) {
+      // Mật khẩu mặc định nằm công khai trong mã nguồn: khi chạy thật bắt buộc tự đặt.
+      console.warn("[thth] Chưa có tài khoản quản trị. Đặt ADMIN_PASSWORD trong biến môi trường rồi khởi động lại để tạo.");
+      return;
+    }
     const password = process.env.ADMIN_PASSWORD ?? "ThienHungThinh@2026";
     if (!process.env.ADMIN_PASSWORD) {
-      console.warn(`[thth] Tạo tài khoản quản trị mặc định ${email}. Hãy đặt ADMIN_PASSWORD trong .env và đổi mật khẩu.`);
+      console.warn(`[thth] Tạo tài khoản quản trị mặc định ${email} (chỉ khi chạy thử trên máy). Hãy đổi mật khẩu.`);
     }
     await c.execute({
       sql: "INSERT INTO admins (email, name, password_hash, created_at) VALUES (?, ?, ?, ?)",

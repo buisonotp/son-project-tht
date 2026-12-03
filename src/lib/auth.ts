@@ -7,8 +7,12 @@ export const SESSION_COOKIE = "thth_admin";
 const MAX_AGE = 60 * 60 * 24 * 7; // 7 ngày
 
 export function secretKey() {
-  const s = process.env.AUTH_SECRET ?? "dev-only-secret-change-me-in-production-please";
-  return new TextEncoder().encode(s);
+  const s = process.env.AUTH_SECRET;
+  if (!s && process.env.NODE_ENV === "production") {
+    // Khóa mặc định nằm công khai trong mã nguồn: không bao giờ dùng khi chạy thật.
+    throw new Error("Thiếu AUTH_SECRET. Đặt một chuỗi ngẫu nhiên dài trong biến môi trường trước khi chạy.");
+  }
+  return new TextEncoder().encode(s || "dev-only-secret-change-me-in-production-please");
 }
 
 export type Session = { id: number; email: string; name: string };
