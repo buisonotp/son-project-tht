@@ -1,4 +1,5 @@
 import "server-only";
+import { dataDir } from "@/lib/data-dir";
 import { createClient, type Client } from "@libsql/client";
 import { drizzle, type LibSQLDatabase } from "drizzle-orm/libsql";
 import bcrypt from "bcryptjs";
@@ -21,7 +22,7 @@ function client() {
   if (!g.__ththClient) {
     let url = process.env.DATABASE_URL;
     if (!url) {
-      const dir = path.join(process.cwd(), "data");
+      const dir = dataDir();
       mkdirSync(dir, { recursive: true });
       url = "file:" + path.join(dir, "thienhungthinh.db").replace(/\\/g, "/");
     }

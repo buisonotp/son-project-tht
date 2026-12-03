@@ -1,3 +1,4 @@
+import { dataDir } from "@/lib/data-dir";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
@@ -10,7 +11,7 @@ const TYPES: Record<string, string> = {
   "image/avif": ".avif",
 };
 
-const uploadDir = () => path.join(process.cwd(), "data", "uploads");
+const uploadDir = () => dataDir("uploads");
 
 /** Tải ảnh lên (chỉ quản trị viên). Ảnh lưu trong data/uploads, phục vụ qua /uploads/<tên file>. */
 export async function POST(req: Request) {
