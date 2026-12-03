@@ -33,6 +33,13 @@ function client() {
 async function init() {
   const c = client();
   for (const sql of schema.DDL) await c.execute(sql);
+  for (const sql of schema.MIGRATIONS) {
+    try {
+      await c.execute(sql);
+    } catch {
+      // cột đã có
+    }
+  }
   const now = Date.now();
 
   const p = await c.execute("SELECT COUNT(*) AS n FROM products");

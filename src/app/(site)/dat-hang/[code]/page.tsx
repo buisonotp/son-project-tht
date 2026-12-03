@@ -7,7 +7,7 @@ import { CheckCircle2 } from "lucide-react";
 import { getDb, schema } from "@/db";
 import type { OrderItem } from "@/db/schema";
 import { site, telHref } from "@/config/site";
-import { vnd } from "@/lib/format";
+import { deliveryDateVi, vnd } from "@/lib/format";
 import { paymentLabel, vietQrUrl } from "@/lib/payments";
 
 export const metadata: Metadata = { title: "Đặt hàng thành công", robots: { index: false } };
@@ -86,9 +86,15 @@ export default async function OrderDonePage({ params }: PageProps<"/dat-hang/[co
               <dt className="text-muted">Thanh toán</dt>
               <dd>{paymentLabel(o.paymentMethod)}</dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-muted">Nhận hàng</dt>
-              <dd>{o.deliveryTime || "Sớm nhất có thể"}</dd>
+            {o.deliveryDate && (
+              <div className="flex justify-between gap-4">
+                <dt className="text-muted">Ngày giao</dt>
+                <dd className="text-right">{deliveryDateVi(o.deliveryDate)}</dd>
+              </div>
+            )}
+            <div className="flex justify-between gap-4">
+              <dt className="text-muted">Giờ nhận</dt>
+              <dd className="text-right">{o.deliveryTime || "Sớm nhất có thể"}</dd>
             </div>
           </dl>
         </div>

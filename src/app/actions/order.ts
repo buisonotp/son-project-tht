@@ -5,7 +5,7 @@ import { z } from "zod";
 import { getDb, schema } from "@/db";
 import type { OrderItem } from "@/db/schema";
 import { site } from "@/config/site";
-import { effectivePrice, vnd } from "@/lib/format";
+import { deliveryDateVi, effectivePrice, MAX_DELIVERY_DAYS, vnd, ymdVN } from "@/lib/format";
 import { esc, sendMail } from "@/lib/mail";
 import { paymentLabel, paymentMethods } from "@/lib/payments";
 import { createPaymentUrl } from "@/lib/gateways";
@@ -18,6 +18,11 @@ const Checkout = z.object({
     .regex(/^(\+?84|0)[0-9\s.]{8,12}$/, "Số điện thoại chưa đúng, ví dụ 0901 234 567."),
   email: z.union([z.literal(""), z.string().trim().email("Email chưa đúng định dạng.")]),
   address: z.string().trim().min(8, "Vui lòng nhập địa chỉ giao hàng đầy đủ.").max(300),
+  deliveryDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Vui lòng chọn ngày giao hàng.")
+    .refine((v) => v >= ymdVN(), "Ngày giao hàng không được trước hôm nay.")
+    .refine((v) => v <= ymdVN(MAX_DELIVERY_DAYS), `Chỉ nhận đặt giao trong vòng ${MAX_DELIVERY_DAYS} ngày tới.`),
   deliveryTime: z.string().trim().max(60),
   note: z.string().trim().max(1000),
   paymentMethod: z.enum(["cod", "bank", "vnpay", "momo"]),
@@ -70,6 +75,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
       phone: d.phone,
       email: d.email,
       address: d.address,
+      deliveryDate: d.deliveryDate,
       deliveryTime: d.deliveryTime,
       note: d.note,
       paymentMethod: d.paymentMethod,
@@ -91,7 +97,8 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
       <h2>Đơn hàng mới ${code}</h2>
       <p><b>Khách:</b> ${esc(d.customerName)} – ${esc(d.phone)}<br/>
       <b>Địa chỉ:</b> ${esc(d.address)}<br/>
-      <b>Thời gian nhận:</b> ${esc(d.deliveryTime || "Sớm nhất")}<br/>
+      <b>Ngày giao:</b> ${esc(deliveryDateVi(d.deliveryDate))}<br/>
+      <b>Giờ nhận:</b> ${esc(d.deliveryTime || "Sớm nhất")}<br/>
       <b>Thanh toán:</b> ${esc(paymentLabel(d.paymentMethod))}<br/>
       <b>Ghi chú:</b> ${esc(d.note || "(không)")}</p>
       <table cellpadding="6" border="1" style="border-collapse:collapse">${rowsHtml}

@@ -40,6 +40,7 @@ export const orders = sqliteTable("orders", {
   phone: text("phone").notNull(),
   email: text("email").notNull().default(""),
   address: text("address").notNull(),
+  deliveryDate: text("delivery_date").notNull().default(""), // YYYY-MM-DD
   deliveryTime: text("delivery_time").notNull().default(""),
   note: text("note").notNull().default(""),
   paymentMethod: text("payment_method").notNull(),
@@ -135,6 +136,7 @@ export const DDL = [
     phone TEXT NOT NULL,
     email TEXT NOT NULL DEFAULT '',
     address TEXT NOT NULL,
+    delivery_date TEXT NOT NULL DEFAULT '',
     delivery_time TEXT NOT NULL DEFAULT '',
     note TEXT NOT NULL DEFAULT '',
     payment_method TEXT NOT NULL,
@@ -172,3 +174,6 @@ export const DDL = [
     created_at INTEGER NOT NULL
   )`,
 ];
+
+/** Cột thêm sau khi đã có dữ liệu: chạy lần lượt, bỏ qua nếu cột đã tồn tại. */
+export const MIGRATIONS = [`ALTER TABLE orders ADD COLUMN delivery_date TEXT NOT NULL DEFAULT ''`];

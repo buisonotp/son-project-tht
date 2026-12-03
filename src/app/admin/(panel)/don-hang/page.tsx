@@ -5,7 +5,7 @@ import { getDb, schema } from "@/db";
 import type { OrderItem } from "@/db/schema";
 import { AdminTitle, Badge, Panel } from "@/components/admin/ui";
 import { updateOrder } from "@/app/actions/admin";
-import { dateTimeVi, vnd } from "@/lib/format";
+import { dateTimeVi, deliveryDateVi, vnd } from "@/lib/format";
 import { orderStatusLabel, paymentLabel, paymentStatusLabel } from "@/lib/payments";
 
 export const metadata = { title: "Đơn hàng" };
@@ -56,6 +56,7 @@ export default async function AdminOrders({ searchParams }: PageProps<"/admin/do
                     {o.customerName} <span className="text-muted">{o.phone}</span>
                   </span>
                   <span className="text-sm text-muted">{dateTimeVi(o.createdAt)}</span>
+                  {o.deliveryDate && <span className="text-sm font-semibold text-leaf">Giao {deliveryDateVi(o.deliveryDate)}</span>}
                   <span className="ml-auto flex items-center gap-2">
                     <Badge tone={tone(o.status)}>{orderStatusLabel[o.status]}</Badge>
                     <Badge tone={o.paymentStatus === "paid" ? "green" : "gray"}>{paymentStatusLabel[o.paymentStatus]}</Badge>
@@ -68,7 +69,8 @@ export default async function AdminOrders({ searchParams }: PageProps<"/admin/do
                       <span className="text-muted">Địa chỉ:</span> {o.address}
                     </p>
                     <p>
-                      <span className="text-muted">Nhận hàng:</span> {o.deliveryTime || "Sớm nhất"}
+                      <span className="text-muted">Nhận hàng:</span> {o.deliveryDate ? `${deliveryDateVi(o.deliveryDate)}, ` : ""}
+                      {o.deliveryTime || "Sớm nhất"}
                     </p>
                     {o.email && (
                       <p>

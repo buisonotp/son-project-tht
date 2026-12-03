@@ -6,6 +6,7 @@ import { useState, useTransition } from "react";
 import { placeOrder } from "@/app/actions/order";
 import { fieldClass } from "@/components/contact/ContactForm";
 import type { PaymentMethod } from "@/lib/payments";
+import { deliveryDateVi, MAX_DELIVERY_DAYS, ymdVN } from "@/lib/format";
 import { useCart } from "./CartProvider";
 import { OrderSummary } from "./OrderSummary";
 
@@ -19,6 +20,8 @@ export function CheckoutForm({ methods }: { methods: Method[] }) {
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [method, setMethod] = useState<PaymentMethod>(methods[0]?.id ?? "cod");
+  const [[today, maxDate]] = useState(() => [ymdVN(), ymdVN(MAX_DELIVERY_DAYS)]);
+  const [date, setDate] = useState(today);
 
   if (!ready) return <div className="mt-10 h-40 animate-pulse rounded-lg bg-mist" aria-busy />;
   if (!lines.length) {
@@ -40,6 +43,7 @@ export function CheckoutForm({ methods }: { methods: Method[] }) {
         phone: String(fd.get("phone") ?? ""),
         email: String(fd.get("email") ?? ""),
         address: String(fd.get("address") ?? ""),
+        deliveryDate: String(fd.get("deliveryDate") ?? ""),
         deliveryTime: String(fd.get("deliveryTime") ?? ""),
         note: String(fd.get("note") ?? ""),
         paymentMethod: method,
@@ -80,20 +84,37 @@ export function CheckoutForm({ methods }: { methods: Method[] }) {
               <input id="o-address" name="address" required autoComplete="street-address" placeholder="Số nhà, đường, phường, quận" className={fieldClass} />
             </div>
             <div>
-              <label htmlFor="o-email" className="font-medium">
-                Email <span className="font-normal text-muted">(không bắt buộc)</span>
+              <label htmlFor="o-date" className="font-medium">
+                Ngày giao hàng
               </label>
-              <input id="o-email" name="email" type="email" autoComplete="email" className={fieldClass} />
+              <input
+                id="o-date"
+                name="deliveryDate"
+                type="date"
+                required
+                min={today}
+                max={maxDate}
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className={fieldClass}
+              />
+              {date && <p className="mt-1.5 text-sm text-muted">{date === today ? "Hôm nay, " : ""}{deliveryDateVi(date)}</p>}
             </div>
             <div>
               <label htmlFor="o-time" className="font-medium">
-                Thời gian nhận
+                Giờ nhận hàng
               </label>
               <select id="o-time" name="deliveryTime" className={fieldClass}>
                 {slots.map((s) => (
                   <option key={s}>{s}</option>
                 ))}
               </select>
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="o-email" className="font-medium">
+                Email <span className="font-normal text-muted">(không bắt buộc)</span>
+              </label>
+              <input id="o-email" name="email" type="email" autoComplete="email" className={fieldClass} />
             </div>
             <div className="sm:col-span-2">
               <label htmlFor="o-note" className="font-medium">
