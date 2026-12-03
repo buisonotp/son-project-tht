@@ -9,7 +9,7 @@ import { listProducts } from "@/lib/queries";
 
 export const metadata: Metadata = {
   title: "Sản phẩm",
-  description: "Rau củ quả, trái cây, thịt tươi, cá và hải sản giao trong ngày tại TP.HCM.",
+  description: "Rau củ quả, trái cây, thịt tươi, cá và hải sản giao trong ngày tại Biên Hòa, Đồng Nai.",
 };
 
 export default async function ProductsPage({ searchParams }: PageProps<"/san-pham">) {

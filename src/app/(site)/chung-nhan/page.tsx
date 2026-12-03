@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { FileText } from "lucide-react";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { certifications } from "@/components/certs/Certs";
 
 export const metadata: Metadata = {
   title: "Chứng nhận",
-  description: "Các chứng nhận an toàn thực phẩm và tiêu chuẩn chất lượng của Thiên Hưng Thịnh.",
+  description: "Chứng nhận HACCP, bảo hiểm trách nhiệm sản phẩm và giấy đăng ký doanh nghiệp của Thiên Hưng Thịnh.",
 };
 
 const checks = [
-  { title: "Test nhanh dư lượng thuốc BVTV", text: "Lấy mẫu ngẫu nhiên mỗi lô rau trước khi nhập kho." },
-  { title: "Kiểm dịch thú y", text: "Thịt có giấy kiểm dịch và tem truy xuất từ cơ sở giết mổ." },
-  { title: "Nhật ký nhiệt độ kho lạnh", text: "Ghi tự động mỗi 15 phút, lưu trữ 12 tháng." },
-  { title: "Gửi mẫu kiểm nghiệm định kỳ", text: "Mẫu đại diện gửi phòng thí nghiệm độc lập mỗi quý." },
+  { title: "Kiểm soát nguồn hàng", text: "Chỉ nhập hàng có nguồn gốc rõ ràng từ nhà vườn và cơ sở liên kết. Không kinh doanh trái cây xuất xứ Trung Quốc." },
+  { title: "Thịt qua kiểm dịch", text: "Không mua bán thịt gia súc, gia cầm chưa qua kiểm dịch hợp pháp." },
+  { title: "Khu sơ chế riêng", text: "Hàng được phân loại, sơ chế tại khu vực sơ chế của công ty trước khi giao." },
+  { title: "Xe vận chuyển chuyên dụng", text: "Đội xe tải của công ty giao hàng đến bếp ăn và khách hàng mỗi ngày." },
 ];
 
 export default function CertificatesPage() {
@@ -21,43 +21,44 @@ export default function CertificatesPage() {
     <>
       <PageIntro
         title="Chứng nhận và kiểm soát chất lượng"
-        lead="Các chứng nhận dưới đây được đánh giá lại định kỳ. Bạn có thể yêu cầu bản sao có đóng dấu khi ký hợp đồng cung cấp."
+        lead="Thiên Hưng Thịnh vận hành theo hệ thống HACCP và có bảo hiểm trách nhiệm sản phẩm cho hoạt động cung cấp thực phẩm. Bấm vào từng giấy để xem bản scan."
         crumbs={[{ label: "Chứng nhận" }]}
       />
 
       <section className="mx-auto max-w-7xl px-6 py-16">
-        <ul className="grid gap-6 md:grid-cols-2">
+        <ul className="space-y-8">
           {certifications.map((c) => (
-            <li key={c.code} className="grid grid-cols-[7.5rem_1fr] gap-6 rounded-lg border border-line bg-white p-6 sm:grid-cols-[9rem_1fr] sm:p-8">
-              <div className="flex aspect-square flex-col items-center justify-center rounded-full border-2 border-dashed border-leaf/40 text-center">
-                <span className="display text-2xl font-extrabold text-leaf sm:text-[1.7rem]">{c.code}</span>
-              </div>
+            <li key={c.number} className="grid gap-6 rounded-lg border border-line bg-white p-6 sm:p-8 md:grid-cols-[13rem_1fr] md:gap-10">
+              {c.file ? (
+                <a href={c.file} target="_blank" className="group relative block aspect-[1/1.41] overflow-hidden rounded-md bg-mist ring-1 ring-line" aria-label={`Xem bản scan ${c.name}`}>
+                  <Image src={c.file} alt="" fill sizes="208px" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+                </a>
+              ) : (
+                <div className="flex aspect-[1/1.41] flex-col items-center justify-center rounded-md border-2 border-dashed border-leaf/40 p-4 text-center">
+                  <span className="display text-3xl font-extrabold text-leaf">{c.code}</span>
+                  <span className="mt-1 text-sm text-muted">{c.short}</span>
+                </div>
+              )}
               <div>
-                <h2 className="text-xl leading-snug font-semibold">{c.name}</h2>
-                <dl className="mt-4 space-y-2 text-[0.95rem]">
-                  <div>
-                    <dt className="inline text-muted">Phạm vi: </dt>
-                    <dd className="inline">{c.scope}</dd>
-                  </div>
-                  <div>
-                    <dt className="inline text-muted">Đơn vị cấp: </dt>
-                    <dd className="inline">{c.issuer}</dd>
-                  </div>
-                  <div>
-                    <dt className="inline text-muted">Số hiệu: </dt>
-                    <dd className="inline tabular-nums">{c.number}</dd>
-                  </div>
-                  <div>
-                    <dt className="inline text-muted">Hiệu lực đến: </dt>
-                    <dd className="inline">{c.validUntil}</dd>
-                  </div>
+                <p className="display text-3xl font-extrabold text-leaf">{c.code}</p>
+                <h2 className="mt-2 text-xl leading-snug font-semibold">{c.name}</h2>
+                <dl className="mt-5 space-y-2 text-[0.98rem]">
+                  {[
+                    ["Phạm vi", c.scope],
+                    ["Đơn vị cấp", c.issuer],
+                    ["Số hiệu", c.number],
+                    ["Hiệu lực", c.valid],
+                  ].map(([k, v]) => (
+                    <div key={k} className="grid grid-cols-[7rem_1fr] gap-3">
+                      <dt className="text-muted">{k}</dt>
+                      <dd className="tabular-nums">{v}</dd>
+                    </div>
+                  ))}
                 </dl>
-                {c.file ? (
-                  <a href={c.file} target="_blank" className="mt-5 inline-flex items-center gap-2 font-semibold text-leaf underline-offset-4 hover:underline">
-                    <FileText size={18} aria-hidden /> Xem bản scan
+                {c.file && (
+                  <a href={c.file} target="_blank" className="mt-6 inline-flex font-semibold text-leaf underline underline-offset-4">
+                    Xem bản scan
                   </a>
-                ) : (
-                  <p className="mt-5 text-sm text-muted">Bản scan đang được cập nhật.</p>
                 )}
               </div>
             </li>
@@ -68,8 +69,8 @@ export default function CertificatesPage() {
       <section className="bg-mist">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2 className="display text-[clamp(2rem,4vw,3rem)] font-extrabold text-leaf">Kiểm tra hằng ngày</h2>
-            <p className="mt-4 leading-relaxed text-muted">Chứng nhận là nền tảng. Việc kiểm tra mỗi ngày mới là điều giữ cho từng lô hàng an toàn.</p>
+            <h2 className="display text-[clamp(2rem,4vw,3rem)] font-extrabold text-leaf">Cam kết mỗi ngày</h2>
+            <p className="mt-4 leading-relaxed text-muted">Chứng nhận là nền tảng. Việc kiểm soát từng chuyến hàng mới là điều giữ cho bữa ăn an toàn.</p>
           </div>
           <ul className="grid gap-px overflow-hidden rounded-lg bg-line sm:grid-cols-2 lg:col-span-8">
             {checks.map((c) => (
@@ -83,7 +84,7 @@ export default function CertificatesPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-6 py-16 text-center">
-        <p className="text-lg">Cần hồ sơ năng lực hoặc bản sao chứng nhận cho đấu thầu?</p>
+        <p className="text-lg">Cần hồ sơ năng lực hoặc bản sao chứng nhận cho đấu thầu suất ăn?</p>
         <Link href="/lien-he?chu-de=ho-so" className="mt-5 inline-flex h-13 items-center rounded-full bg-leaf px-7 font-semibold text-rice hover:bg-leaf-soft">
           Yêu cầu hồ sơ năng lực
         </Link>

@@ -19,17 +19,17 @@ const categoryPhotos: Record<string, string> = {
 };
 
 const categoryNotes: Record<string, string> = {
-  "rau-cu-qua": "Hơn 60 loại rau lá, rau gia vị và củ quả từ Lâm Đồng, Củ Chi.",
-  "trai-cay": "Trái cây miền Tây chín cây, hái theo đơn.",
-  thit: "Heo, bò, gà pha lóc trong đêm tại xưởng đạt HACCP.",
-  "ca-hai-san": "Cá, tôm, mực theo chuyến tàu sáng ở Vũng Tàu.",
+  "rau-cu-qua": "Rau, củ, quả liên kết trực tiếp với nhà vườn, đúng nguồn gốc xuất xứ.",
+  "trai-cay": "Trái cây Việt Nam có thương hiệu. Không bán hoa quả xuất xứ Trung Quốc.",
+  thit: "Thịt heo, bò, gà đã qua kiểm dịch hợp pháp.",
+  "ca-hai-san": "Cá, tôm, cua, mực và hải sản tươi sống.",
 };
 
 const journey = [
-  { time: "04:00", title: "Thu hoạch và đánh bắt", text: "Rau cắt khi còn sương, cá chọn ngay tại cảng, thịt pha lóc trong đêm." },
-  { time: "06:30", title: "Sơ chế và kiểm định", text: "Rửa, phân loại, test nhanh dư lượng thuốc bảo vệ thực vật cho từng lô." },
-  { time: "08:00", title: "Vào kho lạnh 0–4°C", text: "Đóng gói, dán tem truy xuất nguồn gốc, giữ lạnh cho đến khi lên xe." },
-  { time: "10:00", title: "Giao đến bếp của bạn", text: "Xe lạnh giao trong 2 giờ nội thành. Không ưng ý, đổi ngay trong ngày." },
+  { time: "Bước 1", title: "Thu mua tại nguồn", text: "Nhận hàng từ nhà vườn và cơ sở liên kết, kiểm tra nguồn gốc từng chuyến." },
+  { time: "Bước 2", title: "Phân loại và sơ chế", text: "Rửa, phân loại, sơ chế tại khu sơ chế riêng theo quy trình HACCP." },
+  { time: "Bước 3", title: "Đóng gói theo đơn", text: "Chia hàng theo từng bếp ăn, nhà hàng hay hộ gia đình, đúng quy cách đã thỏa thuận." },
+  { time: "Bước 4", title: "Giao bằng xe công ty", text: "Đội xe Thiên Hưng Thịnh giao tận nơi trong ngày tại Biên Hòa và các khu công nghiệp lân cận." },
 ];
 
 export default async function HomePage() {
@@ -55,8 +55,8 @@ export default async function HomePage() {
               Rau, thịt, cá tươi về bếp trong ngày.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-              Thiên Hưng Thịnh thu mua mỗi sáng từ vùng trồng và cảng cá đối tác, sơ chế, giữ lạnh và giao tận nơi cho gia
-              đình, nhà hàng và bếp ăn tập thể tại TP.HCM.
+              Từ năm 2012, Thiên Hưng Thịnh phân phối thực phẩm tươi sống và cung cấp nguyên liệu cho suất ăn công nghiệp tại Biên
+              Hòa, Đồng Nai. Giá sỉ cho doanh nghiệp, giao tận nơi cho cả gia đình.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/san-pham" className="inline-flex h-14 items-center rounded-full bg-leaf px-8 text-[1.02rem] font-semibold text-rice hover:bg-leaf-soft">
@@ -71,16 +71,16 @@ export default async function HomePage() {
             </div>
             <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-line pt-6 text-sm">
               <div>
-                <dt className="text-muted">Giao nội thành</dt>
-                <dd className="mt-1 text-base font-semibold">Trong 2 giờ</dd>
+                <dt className="text-muted">Hoạt động từ</dt>
+                <dd className="mt-1 text-base font-semibold">Năm 2012</dd>
               </div>
               <div>
-                <dt className="text-muted">Miễn phí giao từ</dt>
-                <dd className="mt-1 text-base font-semibold">500.000₫</dd>
+                <dt className="text-muted">Quản lý chất lượng</dt>
+                <dd className="mt-1 text-base font-semibold">HACCP</dd>
               </div>
               <div>
-                <dt className="text-muted">Đổi trả</dt>
-                <dd className="mt-1 text-base font-semibold">Ngay trong ngày</dd>
+                <dt className="text-muted">Giao hàng</dt>
+                <dd className="mt-1 text-base font-semibold">Trong ngày</dd>
               </div>
             </dl>
           </div>
@@ -135,9 +135,9 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <h2 className="display text-[clamp(2rem,4vw,3.2rem)] font-extrabold">Sáu tiếng từ vườn đến bếp</h2>
+              <h2 className="display text-[clamp(2rem,4vw,3.2rem)] font-extrabold">Từ nhà vườn đến bếp ăn trong ngày</h2>
               <p className="mt-5 max-w-sm leading-relaxed text-mist/85">
-                Không qua chợ đầu mối, không trữ qua đêm. Mỗi đơn hàng đi theo một lịch trình cố định mỗi sáng.
+                Liên kết trực tiếp với nhà vườn giúp giá tốt hơn và nguồn gốc rõ ràng hơn. Mỗi đơn hàng đi qua cùng một quy trình.
               </p>
             </div>
             <ol className="grid gap-px overflow-hidden rounded-lg bg-white/15 sm:grid-cols-2 lg:col-span-8">
@@ -158,7 +158,7 @@ export default async function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="display text-[clamp(2rem,4vw,3.2rem)] font-extrabold text-leaf">Được đặt nhiều tuần này</h2>
-            <p className="mt-3 text-muted">Giá đã gồm sơ chế cơ bản. Đặt trước 9 giờ để nhận trong buổi sáng.</p>
+            <p className="mt-3 text-muted">Giá tham khảo, cập nhật theo mùa vụ. Khách sỉ vui lòng liên hệ để nhận bảng giá riêng.</p>
           </div>
           <Link href="/san-pham" className="inline-flex items-center gap-1 font-semibold text-leaf underline-offset-4 hover:underline">
             Xem tất cả <ArrowUpRight size={18} aria-hidden />
@@ -174,20 +174,20 @@ export default async function HomePage() {
       {/* ============ DOANH NGHIỆP ============ */}
       <section className="bg-mist">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-2 lg:py-24">
-          <div className="relative aspect-[5/4] overflow-hidden rounded-lg">
-            <Image src={img(photos.kitchenTeam, 1200)} alt="Bếp nhà hàng đang chuẩn bị món" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+          <div className="relative aspect-[1000/486] lg:aspect-[4/3] overflow-hidden rounded-lg">
+            <Image src="/company/khu-so-che.jpg" alt="Khu vực sơ chế của Thiên Hưng Thịnh" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
           </div>
           <div>
-            <h2 className="display text-[clamp(2rem,4vw,3.2rem)] font-extrabold text-leaf">Nguồn hàng ổn định cho nhà hàng và bếp ăn</h2>
+            <h2 className="display text-[clamp(2rem,4vw,3.2rem)] font-extrabold text-leaf">Nguyên liệu cho suất ăn công nghiệp</h2>
             <p className="mt-5 max-w-xl leading-relaxed text-muted">
-              Hơn 120 nhà hàng, trường học và khu công nghiệp nhận hàng từ Thiên Hưng Thịnh mỗi sáng. Bạn có một đầu mối duy nhất
+              Bếp ăn công ty, nhà máy, xí nghiệp chế biến và nhà hàng tại Đồng Nai nhận hàng từ Thiên Hưng Thịnh mỗi ngày. Bạn có một đầu mối duy nhất
               cho cả rau, thịt và cá.
             </p>
             <ul className="mt-8 space-y-4">
               {[
-                ["Bảng giá theo tuần", "Chủ động lên thực đơn và cân đối chi phí."],
-                ["Giao trước 6 giờ 30", "Bếp kịp sơ chế cho ca trưa."],
-                ["Hồ sơ an toàn thực phẩm", "Phiếu kiểm dịch, hóa đơn VAT, truy xuất theo lô."],
+                ["Giá bán buôn", "Bảng giá sỉ giúp bếp chủ động thực đơn và chi phí."],
+                ["Giao sớm theo ca", "Bếp kịp sơ chế cho bữa trưa của công nhân."],
+                ["Hồ sơ an toàn thực phẩm", "Chứng nhận HACCP, bảo hiểm trách nhiệm sản phẩm, hóa đơn VAT."],
                 ["Công nợ linh hoạt", "Thanh toán theo tuần hoặc theo tháng."],
               ].map(([t, d]) => (
                 <li key={t} className="flex gap-4 border-b border-line pb-4">
@@ -259,7 +259,7 @@ export default async function HomePage() {
         <div className="relative overflow-hidden rounded-lg bg-turmeric px-7 py-12 sm:px-12 lg:flex lg:items-center lg:justify-between lg:gap-10">
           <div>
             <h2 className="display text-[clamp(1.9rem,3.6vw,2.8rem)] font-extrabold text-night">Đặt hàng qua điện thoại hoặc Zalo</h2>
-            <p className="mt-3 max-w-xl text-night/75">Nhân viên tư vấn trực từ 5 giờ sáng. Gửi danh sách, chúng tôi báo giá và giao ngay.</p>
+            <p className="mt-3 max-w-xl text-night/75">Hotline {site.phone} hoặc {site.phone2}. Gửi danh sách hàng cần mua, chúng tôi báo giá và giao trong ngày.</p>
           </div>
           <div className="mt-8 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
             <a href={telHref} className="inline-flex h-14 items-center gap-2 rounded-full bg-night px-7 font-semibold text-rice hover:bg-leaf">

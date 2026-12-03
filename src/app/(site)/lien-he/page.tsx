@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { FileText, Mail, MapPin, Phone } from "lucide-react";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ZaloIcon } from "@/components/layout/FloatingContact";
@@ -40,7 +40,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/lien-he"
               </span>
               <span>
                 <span className="block text-sm text-white/80">Nhắn Zalo</span>
-                <span className="display block text-2xl font-bold">{site.zalo}</span>
+                <span className="display block text-2xl font-bold">{site.zalo.replace(/(\d{4})(\d{3})(\d{3})/, "$1 $2 $3")}</span>
               </span>
             </a>
           </div>
@@ -49,8 +49,20 @@ export default async function ContactPage({ searchParams }: PageProps<"/lien-he"
             <li className="flex gap-4">
               <MapPin className="mt-0.5 shrink-0 text-leaf" aria-hidden />
               <span>
-                <span className="block font-semibold">Văn phòng và xưởng sơ chế</span>
+                <span className="block font-semibold">{site.legalName}</span>
                 {site.address}
+              </span>
+            </li>
+            <li className="flex gap-4">
+              <Phone className="mt-0.5 shrink-0 text-leaf" aria-hidden />
+              <span>
+                <a href={telHref} className="hover:text-leaf">
+                  {site.phone}
+                </a>
+                {" – "}
+                <a href={`tel:${site.phone2.replace(/\s/g, "")}`} className="hover:text-leaf">
+                  {site.phone2}
+                </a>
               </span>
             </li>
             <li className="flex gap-4">
@@ -60,15 +72,15 @@ export default async function ContactPage({ searchParams }: PageProps<"/lien-he"
               </a>
             </li>
             <li className="flex gap-4">
-              <Clock className="mt-0.5 shrink-0 text-leaf" aria-hidden />
-              <span>{site.hours}</span>
+              <FileText className="mt-0.5 shrink-0 text-leaf" aria-hidden />
+              <span>MST: {site.taxCode}</span>
             </li>
           </ul>
         </div>
 
         <div className="lg:col-span-7">
           <h2 className="display text-[clamp(1.9rem,3.4vw,2.6rem)] font-extrabold text-leaf">Gửi tin nhắn</h2>
-          <p className="mt-2 mb-8 text-muted">Chúng tôi phản hồi trong vòng 2 giờ làm việc.</p>
+          <p className="mt-2 mb-8 text-muted">Chúng tôi phản hồi trong thời gian sớm nhất.</p>
           <ContactForm defaultTopic={topic} />
         </div>
       </section>

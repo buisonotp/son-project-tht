@@ -8,40 +8,40 @@ import { site, telHref } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Dịch vụ",
-  description: "Cung cấp thực phẩm tươi cho gia đình, nhà hàng, khách sạn, trường học và bếp ăn công nghiệp.",
+  description: "Cung cấp thực phẩm cho suất ăn công nghiệp, phân phối sỉ cho nhà hàng, cơ sở chế biến và giao hàng cho gia đình tại Đồng Nai.",
 };
 
 const services = [
   {
-    title: "Giao hàng cho gia đình",
-    photo: photos.vegWhite,
-    text: "Đặt trên website, qua điện thoại hoặc Zalo. Giao trong 2 giờ nội thành, miễn phí từ 500.000₫.",
-    points: ["Giỏ rau củ theo tuần", "Sơ chế sẵn theo yêu cầu", "Thanh toán khi nhận hàng"],
+    title: "Thực phẩm cho suất ăn công nghiệp",
+    photo: "/company/khu-so-che.jpg",
+    text: "Cung cấp rau củ, thịt, cá, hải sản số lượng lớn cho bếp ăn công ty, nhà máy và khu công nghiệp tại Biên Hòa và các vùng lân cận.",
+    points: ["Giao theo ca, đúng giờ bếp cần", "Sơ chế theo yêu cầu của bếp", "Có chứng nhận HACCP và bảo hiểm trách nhiệm sản phẩm"],
   },
   {
-    title: "Nhà hàng và khách sạn",
-    photo: photos.salmonSeared,
-    text: "Nguồn hàng ổn định cho bếp chuyên nghiệp, quy cách cắt theo tiêu chuẩn của từng bếp trưởng.",
-    points: ["Pha lóc theo quy cách riêng", "Giao trước giờ mở bếp", "Bảng giá cố định theo tuần"],
+    title: "Phân phối sỉ cho doanh nghiệp",
+    photo: img(photos.vegPile, 1200),
+    text: "Giá bán buôn cho nhà hàng, bếp ăn tập thể và các công ty, xí nghiệp chế biến thực phẩm.",
+    points: ["Bảng giá sỉ theo mùa vụ", "Hàng đúng nguồn gốc xuất xứ", "Hóa đơn VAT đầy đủ"],
   },
   {
-    title: "Trường học và bếp ăn công nghiệp",
-    photo: photos.kitchenTeam,
-    text: "Cung cấp số lượng lớn kèm đầy đủ hồ sơ an toàn thực phẩm theo quy định.",
-    points: ["Giao trước 6 giờ 30 sáng", "Phiếu kiểm dịch, mẫu lưu", "Hóa đơn VAT, công nợ theo tháng"],
+    title: "Giao hàng tận nơi",
+    photo: "/company/xe-van-chuyen.jpg",
+    text: "Đội xe tải của công ty giao hàng trong ngày. Khách lẻ đặt qua website, điện thoại hoặc Zalo.",
+    points: ["Đặt hàng online hoặc qua Zalo", "Thanh toán khi nhận hàng hoặc chuyển khoản", "Giao trong ngày"],
   },
   {
-    title: "Quà tặng và giỏ trái cây",
-    photo: photos.fruits,
-    text: "Giỏ trái cây, giỏ quà Tết, quà tặng đối tác với thiệp và đóng gói theo yêu cầu.",
-    points: ["Thiết kế giỏ theo ngân sách", "Giao đúng giờ hẹn", "In logo doanh nghiệp"],
+    title: "Đặc sản vùng miền",
+    photo: img(photos.fruits, 1200),
+    text: "Trái cây và đặc sản có thương hiệu của các vùng miền Việt Nam. Không bán hoa quả xuất xứ Trung Quốc.",
+    points: ["Trái cây Việt theo mùa", "Đặc sản có thương hiệu", "Đóng gói làm quà theo yêu cầu"],
   },
 ];
 
 const process = [
   { title: "Gửi nhu cầu", text: "Cho chúng tôi biết loại hàng, số lượng ước tính và khung giờ nhận." },
-  { title: "Nhận báo giá trong 24 giờ", text: "Báo giá chi tiết theo tuần, kèm mẫu hàng nếu bạn cần kiểm tra trước." },
-  { title: "Giao thử 1 tuần", text: "Chạy thử để bếp đánh giá chất lượng và độ đúng giờ trước khi ký hợp đồng." },
+  { title: "Nhận báo giá", text: "Báo giá sỉ chi tiết, kèm mẫu hàng nếu bạn cần kiểm tra trước." },
+  { title: "Giao hàng thử", text: "Bếp đánh giá chất lượng và độ đúng giờ trước khi ký hợp đồng." },
   { title: "Ký hợp đồng và vận hành", text: "Có nhân viên phụ trách riêng, đặt hàng qua Zalo nhóm hoặc bảng tính chung." },
 ];
 
@@ -50,7 +50,7 @@ export default function ServicesPage() {
     <>
       <PageIntro
         title="Một đầu mối cho cả rau, thịt và cá"
-        lead="Từ bữa cơm gia đình đến bếp ăn ba nghìn suất mỗi ngày, Thiên Hưng Thịnh có quy trình phù hợp cho từng loại khách hàng."
+        lead="Từ bữa cơm gia đình đến bếp ăn công nghiệp hàng nghìn suất, Thiên Hưng Thịnh có cách phục vụ phù hợp cho từng khách hàng."
         crumbs={[{ label: "Dịch vụ" }]}
       />
 
@@ -59,7 +59,7 @@ export default function ServicesPage() {
           {services.map((s, i) => (
             <article key={s.title} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
               <div className={`relative aspect-[16/11] overflow-hidden rounded-lg lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
-                <Image src={img(s.photo, 1200)} alt="" fill sizes="(min-width:1024px) 58vw, 100vw" className="object-cover" />
+                <Image src={s.photo} alt={s.title} fill sizes="(min-width:1024px) 58vw, 100vw" className="object-cover" />
               </div>
               <div className="lg:col-span-5">
                 <h2 className="display text-[clamp(1.9rem,3.4vw,2.7rem)] font-extrabold text-leaf">{s.title}</h2>

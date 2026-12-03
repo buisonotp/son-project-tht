@@ -24,7 +24,7 @@ export function ContactForm({ defaultTopic = "" }: { defaultTopic?: string }) {
       <div role="status" className="rounded-lg bg-mist p-8">
         <CheckCircle2 className="text-leaf" size={36} aria-hidden />
         <h3 className="display mt-4 text-3xl font-extrabold text-leaf">Đã gửi tin nhắn</h3>
-        <p className="mt-3 max-w-md leading-relaxed">Chúng tôi sẽ gọi lại cho bạn trong vòng 2 giờ làm việc. Cần gấp, hãy gọi hotline hoặc nhắn Zalo.</p>
+        <p className="mt-3 max-w-md leading-relaxed">Chúng tôi sẽ gọi lại cho bạn trong thời gian sớm nhất. Cần gấp, hãy gọi hotline hoặc nhắn Zalo.</p>
       </div>
     );
   }
@@ -75,7 +75,7 @@ export function ContactForm({ defaultTopic = "" }: { defaultTopic?: string }) {
           rows={5}
           defaultValue={f.message}
           className={fieldClass}
-          placeholder="Ví dụ: Nhà hàng cần 20kg rau các loại và 10kg thịt bò mỗi ngày, giao trước 9 giờ sáng ở Quận 1."
+          placeholder="Ví dụ: Bếp ăn công ty cần 50kg rau các loại và 20kg thịt heo mỗi ngày, giao tại KCN Amata, Biên Hòa."
         />
       </div>
       {/* Bẫy spam: người dùng thật không thấy ô này */}

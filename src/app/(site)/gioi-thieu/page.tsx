@@ -1,111 +1,141 @@
 import type { Metadata } from "next";
-import Image from "@/components/ui/Img";
+import Image from "next/image";
 import Link from "next/link";
 import { PageIntro } from "@/components/ui/PageIntro";
-import { img, photos } from "@/db/seed-data";
+import { site } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Giới thiệu",
-  description: "Câu chuyện, cách làm việc và đội ngũ của Thiên Hưng Thịnh.",
+  description: "Công ty TNHH MTV Thực phẩm Thiên Hưng Thịnh: sứ mệnh, tầm nhìn, giá trị cốt lõi và cơ sở vật chất tại Biên Hòa, Đồng Nai.",
 };
 
-const milestones = [
-  { year: "2014", text: "Bắt đầu từ một sạp rau ở chợ Tân Mỹ, Quận 7, bán rau Đà Lạt chở về mỗi đêm." },
-  { year: "2017", text: "Ký hợp đồng bao tiêu với hợp tác xã đầu tiên tại Đơn Dương, Lâm Đồng." },
-  { year: "2019", text: "Mở xưởng sơ chế và kho lạnh 400m², bắt đầu cung cấp cho nhà hàng." },
-  { year: "2022", text: "Bổ sung quầy thịt và cá, đạt chứng nhận HACCP cho xưởng pha lóc." },
-  { year: "2025", text: "Phục vụ hơn 120 bếp ăn doanh nghiệp và ra mắt đặt hàng trực tuyến cho gia đình." },
+const mission = [
+  "Cung cấp nguồn thực phẩm tươi sạch, đáp ứng chất lượng dinh dưỡng và an toàn cho sức khỏe đến tay người tiêu dùng.",
+  "Cung cấp giá bán buôn cho khách hàng mua sỉ, lẻ và đặc biệt cho các công ty, xí nghiệp chế biến thực phẩm.",
+  "Cung cấp hàng hóa đúng nguồn gốc, xuất xứ: rau củ quả, trái cây, hải sản tươi sống, thịt, cá và đặc sản có thương hiệu của Việt Nam.",
 ];
 
-const values = [
-  { title: "Tươi là trong ngày", text: "Hàng nhận buổi sáng là hàng thu hoạch buổi sáng. Chúng tôi không trữ rau qua đêm để bán." },
-  { title: "Nói rõ nguồn gốc", text: "Mỗi lô hàng có tem ghi vùng trồng, ngày thu hoạch và người chịu trách nhiệm kiểm tra." },
-  { title: "Công bằng với người trồng", text: "Giá thu mua được chốt trước mỗi vụ, giúp nông dân yên tâm canh tác sạch." },
+const values = ["Tầm nhìn và chiến lược", "Quản lý nhân sự", "Văn hóa tổ chức", "Hiệu suất và năng suất", "Chính trực", "Đối tác tin cậy", "Phát triển"];
+
+const facilities = [
+  { src: "/company/khu-so-che.jpg", title: "Khu vực sơ chế", text: "Bàn inox, khu rửa và phân loại riêng cho rau củ, thịt và hải sản." },
+  { src: "/company/xe-van-chuyen.jpg", title: "Đội xe vận chuyển", text: "Xe tải mang thương hiệu Thiên Hưng Thịnh giao hàng mỗi ngày." },
+  { src: "/company/van-phong.jpg", title: "Văn phòng công ty", text: "Tiếp nhận đơn hàng, chăm sóc khách hàng và điều phối giao nhận." },
 ];
 
 export default function AboutPage() {
   return (
     <>
       <PageIntro
-        title="Từ một sạp rau ở chợ Tân Mỹ"
-        lead="Thiên Hưng Thịnh lớn lên cùng những gian bếp Sài Gòn. Mười năm qua, việc chúng tôi làm vẫn vậy: mang thực phẩm vừa thu hoạch đến bếp nhanh nhất có thể."
+        title="Thực phẩm vì sức khỏe"
+        lead={`Từ năm 2012, ${site.legalName} phân phối thực phẩm tươi sống và cung cấp nguyên liệu cho suất ăn công nghiệp tại Biên Hòa, Đồng Nai.`}
         crumbs={[{ label: "Giới thiệu" }]}
       />
 
       <section className="mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-12 lg:py-24">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-lg lg:col-span-5">
-          <Image src={img(photos.field, 1200)} alt="Vùng trồng rau ở Lâm Đồng" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
+        <div className="relative aspect-[700/748] overflow-hidden rounded-lg lg:col-span-5">
+          <Image src="/company/tru-so.jpg" alt="Trụ sở Công ty Thiên Hưng Thịnh tại Phường Long Bình, Biên Hòa" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
         </div>
-        <div className="lg:col-span-6 lg:col-start-7 lg:pt-8">
+        <div className="lg:col-span-6 lg:col-start-7 lg:pt-4">
           <h2 className="display text-[clamp(2rem,4vw,3rem)] font-extrabold text-leaf">Chúng tôi là ai</h2>
           <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink/85">
             <p>
-              Thiên Hưng Thịnh là nhà cung cấp thực phẩm tươi sống tại TP. Hồ Chí Minh, chuyên rau củ quả, trái cây, thịt và cá. Chúng
-              tôi làm việc trực tiếp với hợp tác xã ở Lâm Đồng, nhà vườn ở Củ Chi và miền Tây, trang trại chăn nuôi ở Đồng Nai,
-              Tây Ninh và cảng cá Vũng Tàu.
+              {site.legalName} là nhà phân phối rau củ quả, trái cây, hải sản tươi sống, thịt, cá, suất ăn công nghiệp và các đặc sản có
+              thương hiệu của các vùng miền Việt Nam.
             </p>
             <p>
-              Mỗi đêm, đội thu mua có mặt tại vùng trồng và cảng. Đến sáng, hàng đã được sơ chế, kiểm tra và giữ lạnh tại xưởng ở
-              Quận 7, sẵn sàng giao cho gia đình, nhà hàng, khách sạn và bếp ăn tập thể.
+              Dựa trên thế mạnh là người bản địa tại vùng có nhiều nông sản, thủy hải sản đặc sản, chúng tôi liên kết chặt chẽ với các nhà
+              vườn để cung cấp cho khách hàng giá tốt nhất và đúng nguồn gốc xuất xứ.
+            </p>
+            <p>
+              Thiên Hưng Thịnh chỉ bán thực phẩm có thương hiệu của Việt Nam và không bán hoa quả xuất xứ Trung Quốc, đúng với tiêu chí:
+              rau củ quả đồng hành cùng sức khỏe Việt.
             </p>
           </div>
-          <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-8 sm:grid-cols-4">
-            {[
-              ["38", "vùng trồng và trang trại đối tác"],
-              ["120+", "bếp ăn doanh nghiệp"],
-              ["2.400", "đơn gia đình mỗi tháng"],
-              ["400m²", "xưởng sơ chế và kho lạnh"],
-            ].map(([n, l]) => (
-              <div key={l}>
-                <dt className="sr-only">{l}</dt>
-                <dd className="display text-4xl font-extrabold text-leaf">{n}</dd>
-                <dd className="mt-1 text-sm text-muted">{l}</dd>
-              </div>
-            ))}
+          <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-8 sm:grid-cols-3">
+            <div>
+              <dt className="text-sm text-muted">Thành lập</dt>
+              <dd className="display mt-1 text-3xl font-extrabold text-leaf">2012</dd>
+            </div>
+            <div>
+              <dt className="text-sm text-muted">Mã số doanh nghiệp</dt>
+              <dd className="display mt-1 text-3xl font-extrabold text-leaf">{site.taxCode}</dd>
+            </div>
+            <div>
+              <dt className="text-sm text-muted">Hệ thống quản lý</dt>
+              <dd className="display mt-1 text-3xl font-extrabold text-leaf">HACCP</dd>
+            </div>
           </dl>
         </div>
       </section>
 
       <section className="bg-leaf text-rice">
-        <div className="mx-auto max-w-7xl px-6 py-20">
-          <h2 className="display text-[clamp(2rem,4vw,3rem)] font-extrabold">Ba điều chúng tôi giữ</h2>
-          <div className="mt-10 grid gap-10 md:grid-cols-3">
-            {values.map((v) => (
-              <div key={v.title} className="border-t-2 border-turmeric pt-6">
-                <h3 className="text-xl font-semibold">{v.title}</h3>
-                <p className="mt-3 leading-relaxed text-mist/85">{v.text}</p>
-              </div>
-            ))}
+        <div className="mx-auto grid max-w-7xl gap-14 px-6 py-20 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 className="display text-[clamp(2rem,4vw,3rem)] font-extrabold">Sứ mệnh</h2>
+            <ul className="mt-8 space-y-6">
+              {mission.map((m) => (
+                <li key={m} className="border-t-2 border-turmeric pt-5 text-lg leading-relaxed text-mist/90">
+                  {m}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="lg:col-span-4 lg:col-start-9">
+            <h2 className="display text-[clamp(2rem,4vw,3rem)] font-extrabold">Tầm nhìn</h2>
+            <p className="mt-8 text-lg leading-relaxed text-mist/90">
+              Mở rộng và phát triển thị trường, phát triển kênh thương mại điện tử và chuỗi cửa hàng.
+            </p>
+            <p className="display mt-14 text-3xl font-bold text-turmeric">{site.slogan}</p>
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-6 py-20 lg:py-24">
         <div className="grid gap-12 lg:grid-cols-12">
-          <h2 className="display text-[clamp(2rem,4vw,3rem)] font-extrabold text-leaf lg:col-span-4">Chặng đường</h2>
-          <ol className="relative lg:col-span-8">
-            {milestones.map((m) => (
-              <li key={m.year} className="grid grid-cols-[5.5rem_1fr] gap-6 border-b border-line py-6 first:pt-0 sm:grid-cols-[7rem_1fr]">
-                <span className="display text-3xl font-bold text-turmeric-deep tabular-nums">{m.year}</span>
-                <p className="text-lg leading-relaxed">{m.text}</p>
+          <h2 className="display text-[clamp(2rem,4vw,3rem)] font-extrabold text-leaf lg:col-span-4">Giá trị cốt lõi</h2>
+          <ul className="flex flex-wrap gap-3 lg:col-span-8">
+            {values.map((v) => (
+              <li key={v} className="rounded-full bg-mist px-5 py-3 text-lg font-medium text-leaf">
+                {v}
               </li>
             ))}
-          </ol>
+          </ul>
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-7xl px-6 py-20">
+          <h2 className="display text-[clamp(2rem,4vw,3rem)] font-extrabold text-leaf">Cơ sở vật chất</h2>
+          <div className="mt-10 grid gap-8 md:grid-cols-3">
+            {facilities.map((f) => (
+              <figure key={f.src}>
+                <div className="relative aspect-[1000/486] overflow-hidden rounded-lg bg-mist">
+                  <Image src={f.src} alt={f.title} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover" />
+                </div>
+                <figcaption className="mt-4">
+                  <span className="block text-lg font-semibold">{f.title}</span>
+                  <span className="mt-1 block text-muted">{f.text}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="bg-mist">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-20 lg:grid-cols-2">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-lg">
-            <Image src={img(photos.coldStore, 1200)} alt="Kho lạnh bảo quản thực phẩm" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+          <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+            <Image src="/company/hoat-dong-02.jpg" alt="Tập thể nhân viên Thiên Hưng Thịnh" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
           </div>
           <div>
-            <h2 className="display text-[clamp(2rem,4vw,3rem)] font-extrabold text-leaf">Ghé thăm xưởng của chúng tôi</h2>
+            <h2 className="display text-[clamp(2rem,4vw,3rem)] font-extrabold text-leaf">Đội ngũ Thiên Hưng Thịnh</h2>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">
-              Khách hàng doanh nghiệp có thể đặt lịch tham quan xưởng sơ chế và kho lạnh vào sáng thứ Ba và thứ Năm hằng tuần.
+              Đội ngũ thu mua, sơ chế, giao nhận và chăm sóc khách hàng làm việc mỗi ngày để bữa ăn của bạn và người lao động luôn tươi ngon, an
+              toàn.
             </p>
             <Link href="/lien-he" className="mt-8 inline-flex h-13 items-center rounded-full bg-leaf px-7 font-semibold text-rice hover:bg-leaf-soft">
-              Đặt lịch tham quan
+              Liên hệ hợp tác
             </Link>
           </div>
         </div>

@@ -86,7 +86,7 @@ export function ProductForm({ p }: { p?: Product }) {
             <label htmlFor="origin" className="text-sm font-medium">
               Xuất xứ
             </label>
-            <input id="origin" name="origin" defaultValue={p?.origin} className={input} placeholder="Đơn Dương, Lâm Đồng" />
+            <input id="origin" name="origin" defaultValue={p?.origin} className={input} placeholder="Ví dụ: Đà Lạt, Lâm Đồng" />
           </div>
           <label className="flex items-center gap-3">
             <input type="checkbox" name="inStock" defaultChecked={p?.inStock ?? true} className="h-5 w-5 accent-[var(--brand-leaf)]" />

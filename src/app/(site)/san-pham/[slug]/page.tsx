@@ -56,11 +56,11 @@ export default async function ProductPage({ params }: PageProps<"/san-pham/[slug
           <ul className="mt-10 grid gap-4 border-y border-line py-6 text-[0.95rem] sm:grid-cols-3">
             <li className="flex gap-3">
               <Truck size={20} className="shrink-0 text-leaf" aria-hidden />
-              <span>Giao trong 2 giờ nội thành. Miễn phí từ {vnd(site.shipping.freeFrom)}.</span>
+              <span>Giao trong ngày tại {site.area}. Miễn phí từ {vnd(site.shipping.freeFrom)}.</span>
             </li>
             <li className="flex gap-3">
               <Snowflake size={20} className="shrink-0 text-leaf" aria-hidden />
-              <span>Giữ lạnh 0–4°C từ kho đến tay bạn.</span>
+              <span>Nguồn gốc rõ ràng, sơ chế theo quy trình HACCP.</span>
             </li>
             <li className="flex gap-3">
               <RefreshCcw size={20} className="shrink-0 text-leaf" aria-hidden />

@@ -32,7 +32,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-line/70 bg-rice/92 backdrop-blur-md">
       <div className="hidden bg-leaf text-[0.8rem] text-mist md:block">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6">
-          <span>{site.hours}. Giao nội thành TP.HCM trong 2 giờ.</span>
+          <span>{site.slogan}. Giao hàng trong ngày tại {site.area} và lân cận.</span>
           <a href={telHref} className="inline-flex items-center gap-1.5 font-semibold text-rice hover:text-turmeric">
             <Phone size={14} aria-hidden /> Đặt nhanh: {site.phone}
           </a>

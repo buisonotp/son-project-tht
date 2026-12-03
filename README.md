@@ -31,6 +31,12 @@ Trang quản trị: `/admin`. Tài khoản đầu tiên lấy từ `ADMIN_EMAIL`
 | `/gio-hang`, `/thanh-toan`, `/dat-hang/[mã]` | Giỏ hàng, đặt hàng, xác nhận đơn |
 | `/admin/...` | Quản trị: sản phẩm, bài viết, đơn hàng, liên hệ, tài khoản |
 
+## Thông tin đã lấy từ website cũ (thucphamthienhungthinh.com)
+
+Tên pháp lý, MST 3602798416, địa chỉ Biên Hòa, hai số điện thoại, email, bản đồ, Facebook, logo (`public/brand/logo-cu.png`),
+ảnh trụ sở, khu sơ chế, văn phòng, xe, tập thể (`public/company/`), chứng nhận HACCP và bảo hiểm trách nhiệm sản phẩm (`public/certs/`),
+nội dung Sứ mệnh, Tầm nhìn, Giá trị cốt lõi, Slogan.
+
 ## Chỗ cần thay khi có thông tin chính thức
 
 - **Màu, font, bo góc:** `src/app/globals.css` (khối `:root`) và font trong `src/app/layout.tsx`.

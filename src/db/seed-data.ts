@@ -278,26 +278,26 @@ Người bán đáng tin luôn trả lời được rau đến từ đâu và c�
 > Mẹo nhỏ: rau mua về nên để ráo, bọc giấy báo rồi cho vào ngăn mát để giữ tươi lâu hơn.`,
   },
   {
-    slug: "chuoi-lanh-giu-ca-tuoi",
-    title: "Chuỗi lạnh 0–4°C: vì sao cá về bếp vẫn như vừa lên bờ",
-    excerpt: "Từ cảng cá đến cửa nhà bạn, nhiệt độ được giữ liên tục. Đây là cách chúng tôi làm.",
-    category: "Hậu trường",
+    slug: "bao-quan-ca-va-hai-san-tuoi",
+    title: "Bảo quản cá và hải sản tươi đúng cách tại nhà",
+    excerpt: "Cá, tôm, mực xuống cấp rất nhanh ở nhiệt độ thường. Vài mẹo đơn giản giúp giữ độ tươi lâu hơn.",
+    category: "Mẹo chọn thực phẩm",
     cover: img(photos.seafoodIce),
     content: `Cá và hải sản là nhóm thực phẩm xuống cấp nhanh nhất. Chỉ cần vài giờ ở nhiệt độ thường, chất lượng đã giảm rõ rệt.
 
-## Ướp đá ngay tại cảng
+## Cho vào tủ lạnh ngay khi nhận hàng
 
-Cá được chọn trực tiếp tại cảng Vũng Tàu lúc 3 giờ sáng và ướp đá vảy ngay trong thùng cách nhiệt.
+Hải sản nên được cất vào ngăn mát hoặc ngăn đông càng sớm càng tốt. Đừng để trên bàn bếp trong lúc làm việc khác.
 
-## Sơ chế trong phòng lạnh
+## Làm sạch trước khi trữ đông
 
-Tại xưởng, cá được làm sạch, phi lê và đóng gói trong phòng giữ 10–12°C, sau đó chuyển vào kho mát 0–4°C.
+Cá nên được đánh vảy, bỏ mang ruột, rửa sạch và để ráo trước khi chia phần, cho vào túi kín và trữ đông.
 
-## Giao bằng xe lạnh
+## Rã đông trong ngăn mát
 
-Đơn hàng được giao bằng xe có thùng lạnh, kèm túi giữ nhiệt và đá gel cho chặng cuối.
+Chuyển hải sản từ ngăn đông xuống ngăn mát từ tối hôm trước. Không rã đông bằng nước nóng.
 
-Kết quả là cá về đến bếp bạn vẫn giữ được thịt chắc, mắt trong và không có mùi lạ.`,
+> Cá tươi có mắt trong, mang đỏ, thịt chắc và đàn hồi khi ấn tay.`,
   },
   {
     slug: "thuc-don-tuan-cho-gia-dinh-4-nguoi",
@@ -326,40 +326,43 @@ Kết quả là cá về đến bếp bạn vẫn giữ được thịt chắc, 
 Bạn có thể đặt **Giỏ rau củ gia đình** và chọn thêm thịt cá theo thực đơn trên ngay tại trang sản phẩm.`,
   },
   {
-    slug: "dat-chuan-vietgap-vung-trong-don-duong",
-    title: "Vùng trồng Đơn Dương được tái chứng nhận VietGAP",
-    excerpt: "Năm hợp tác xã đối tác tại Lâm Đồng vừa hoàn tất đợt đánh giá định kỳ.",
+    slug: "thien-hung-thinh-dat-chung-nhan-haccp",
+    title: "Thiên Hưng Thịnh được chứng nhận hệ thống HACCP",
+    excerpt: "Hệ thống phân tích mối nguy và điểm kiểm soát tới hạn được IQS chứng nhận cho hoạt động cung cấp rau, củ quả, thịt, thủy hải sản.",
     category: "Tin công ty",
-    cover: img(photos.field),
-    content: `Sau ba tháng đánh giá, năm hợp tác xã đối tác của Thiên Hưng Thịnh tại Đơn Dương, Lâm Đồng đã được tái cấp chứng nhận VietGAP cho rau ăn lá và rau ăn quả.
+    cover: "/company/khu-so-che.jpg",
+    content: `Công ty TNHH MTV Thực phẩm Thiên Hưng Thịnh đã được IQS Certification chứng nhận hệ thống HACCP theo tiêu chuẩn TCVN 5603:2008 (CXC 1-1969, Rev 5:2020), số chứng nhận IQS1509-HA-22.
 
-## Những điểm được đánh giá
+## Phạm vi chứng nhận
 
-- Nguồn nước tưới và đất trồng
-- Nhật ký sử dụng phân bón, thuốc bảo vệ thực vật
-- Thời gian cách ly trước thu hoạch
-- Quy trình sơ chế và truy xuất nguồn gốc
+Cung cấp thực phẩm rau, củ quả, thịt, thủy hải sản.
 
-Chứng nhận giúp khách hàng yên tâm hơn về rau mỗi ngày và là cam kết lâu dài của chúng tôi với nông dân địa phương.`,
+## Ý nghĩa với khách hàng
+
+HACCP giúp kiểm soát các mối nguy về an toàn thực phẩm ở từng công đoạn: nhập hàng, sơ chế, bảo quản và vận chuyển. Đây là yêu cầu quan trọng với các bếp ăn công nghiệp và doanh nghiệp chế biến thực phẩm.
+
+Xem bản scan chứng nhận tại trang [Chứng nhận](/chung-nhan).`,
   },
   {
-    slug: "cung-cap-thuc-pham-cho-bep-an-truong-hoc",
-    title: "Kinh nghiệm cung cấp thực phẩm cho bếp ăn trường học",
-    excerpt: "Những yêu cầu riêng của bếp ăn tập thể và cách chúng tôi đáp ứng mỗi ngày.",
+    slug: "cung-cap-thuc-pham-cho-bep-an-cong-nghiep",
+    title: "Cung cấp thực phẩm cho bếp ăn công nghiệp: những điều cần lưu ý",
+    excerpt: "Bếp ăn công nghiệp cần thực phẩm an toàn, đúng giờ và ổn định về giá. Đây là cách Thiên Hưng Thịnh đáp ứng.",
     category: "Dịch vụ",
-    cover: img(photos.kitchenTeam),
-    content: `Bếp ăn trường học cần thực phẩm an toàn, đúng giờ và ổn định về chất lượng. Đây là những gì chúng tôi rút ra sau nhiều năm phục vụ.
+    cover: "/company/xe-van-chuyen.jpg",
+    content: `Bếp ăn công ty và nhà máy phục vụ số lượng lớn suất ăn mỗi ngày, nên nguồn nguyên liệu phải an toàn, đúng giờ và ổn định.
 
-## Giao đúng khung giờ
+## Đúng giờ theo ca
 
-Hàng đến trước 6 giờ 30 sáng để bếp kịp sơ chế cho bữa trưa.
+Hàng được giao bằng xe của công ty, kịp để bếp sơ chế cho bữa ăn của người lao động.
 
 ## Hồ sơ đầy đủ
 
-Mỗi chuyến hàng kèm phiếu kiểm dịch, hóa đơn và mẫu lưu theo quy định.
+Thiên Hưng Thịnh có chứng nhận HACCP, bảo hiểm trách nhiệm sản phẩm và xuất hóa đơn VAT cho doanh nghiệp.
 
-## Thực đơn linh hoạt
+## Giá bán buôn
 
-Chúng tôi gửi bảng giá theo tuần để bếp chủ động lên thực đơn và cân đối chi phí.`,
+Liên kết trực tiếp với nhà vườn giúp giá ổn định hơn, phù hợp ngân sách suất ăn.
+
+Liên hệ hotline để nhận bảng giá sỉ.`,
   },
 ];

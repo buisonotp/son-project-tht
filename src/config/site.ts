@@ -1,38 +1,40 @@
 /**
  * Thông tin doanh nghiệp dùng chung toàn site.
- * Mọi số điện thoại, địa chỉ, tài khoản ngân hàng đang là GIÁ TRỊ TẠM:
- * thay ở đây (hoặc qua biến môi trường) khi có thông tin chính thức.
+ * Lấy từ website cũ thucphamthienhungthinh.com và giấy chứng nhận ĐKDN.
+ * Riêng giờ làm việc, tài khoản ngân hàng, phí giao hàng vẫn là GIÁ TRỊ TẠM.
  */
 export const site = {
   name: "Thiên Hưng Thịnh",
-  legalName: "Công ty TNHH Thực phẩm Thiên Hưng Thịnh",
-  tagline: "Thực phẩm tươi về bếp trong ngày",
+  legalName: "Công ty TNHH MTV Thực phẩm Thiên Hưng Thịnh",
+  tagline: "Thực phẩm vì sức khỏe",
+  slogan: "Thực Phẩm Vì Sức Khỏe – Food For Your Health",
   description:
-    "Thiên Hưng Thịnh cung cấp rau củ quả, thịt và cá tươi có nguồn gốc rõ ràng cho gia đình, nhà hàng và bếp ăn tập thể.",
+    "Thiên Hưng Thịnh phân phối rau củ quả, trái cây, thịt, cá, hải sản tươi sống và cung cấp thực phẩm cho suất ăn công nghiệp tại Biên Hòa, Đồng Nai từ năm 2012.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
-  // Liên hệ (tạm)
-  phone: process.env.NEXT_PUBLIC_PHONE ?? "0900 000 000",
-  zalo: process.env.NEXT_PUBLIC_ZALO ?? "0900000000",
-  email: "buisonotp@gmail.com",
-  address: "123 Đường Nguyễn Văn Linh, Quận 7, TP. Hồ Chí Minh",
-  hours: "Mở cửa 5:00 – 21:00, kể cả Chủ nhật",
-  taxCode: "0300000000",
+  // Liên hệ
+  phone: process.env.NEXT_PUBLIC_PHONE ?? "0986 556 729", // hotline
+  phone2: "0906 296 368",
+  zalo: process.env.NEXT_PUBLIC_ZALO ?? "0986556729", // giả định Zalo trùng hotline, cần xác nhận
+  email: "thienhungthinh79@gmail.com",
+  address: "A726B, Tổ 17A, KP1, Phường Long Bình, TP. Biên Hòa, Đồng Nai",
+  area: "Biên Hòa, Đồng Nai",
+  hours: "Giờ làm việc: đang cập nhật", // TẠM
+  taxCode: "3602798416",
+  founded: "16/04/2012",
 
-  // Bản đồ Google: thay `q` bằng địa chỉ thật hoặc dán link embed từ Google Maps
+  // Bản đồ Google (lấy từ website cũ)
   mapEmbed:
-    "https://www.google.com/maps?q=Nguy%E1%BB%85n%20V%C4%83n%20Linh%2C%20Qu%E1%BA%ADn%207%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh&output=embed",
+    "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d935.0593597764824!2d106.88539637390781!3d10.953663545323566!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x462d1f4120f1c0b1!2zQ8O0bmcgdHkgVE5ISCBNVFYgdGjhu7FjIHBo4bqpbSBUaGnDqm4gSMawbmcgVGjhu4tuaA!5e0!3m2!1svi!2s!4v1677050653893!5m2!1svi!2s",
 
   social: {
-    facebook: "https://facebook.com/",
-    youtube: "https://youtube.com/",
-    tiktok: "https://tiktok.com/",
+    facebook: "https://www.facebook.com/Th%E1%BB%B1c-Ph%E1%BA%A9m-Thi%C3%AAn-H%C6%B0ng-Th%E1%BB%8Bnh-1366789850113853/",
   },
 
-  // Chuyển khoản ngân hàng (tạm). bankBin theo chuẩn VietQR, ví dụ: VCB, ACB, TCB, MB...
+  // Chuyển khoản ngân hàng (TẠM). bankId theo chuẩn VietQR, ví dụ: VCB, ACB, TCB, MB...
   bank: {
     bankId: process.env.BANK_ID ?? "VCB",
-    bankName: "Vietcombank – CN TP. Hồ Chí Minh",
+    bankName: "Ngân hàng: đang cập nhật",
     accountNo: process.env.BANK_ACCOUNT_NO ?? "0000000000",
     accountName: process.env.BANK_ACCOUNT_NAME ?? "CONG TY TNHH THUC PHAM THIEN HUNG THINH",
   },
