@@ -1,12 +1,13 @@
 "use server";
 
 import bcrypt from "bcryptjs";
-import { and, eq, ne } from "drizzle-orm";
+import { and, count, eq, ne } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getDb, schema } from "@/db";
 import { createSession, destroySession, requireAdmin } from "@/lib/auth";
+import { MISSING_SECRET_MESSAGE } from "@/lib/secret";
 import { slugify } from "@/lib/format";
 import { categories } from "@/config/site";
 
@@ -27,12 +28,16 @@ export async function login(_: FormState, fd: FormData): Promise<FormState> {
   const [user] = await db.select().from(schema.admins).where(eq(schema.admins.email, email)).limit(1);
   const ok = user && (await bcrypt.compare(password, user.passwordHash));
   if (!ok) {
+    if (!user) {
+      const [{ n: admins }] = await db.select({ n: count() }).from(schema.admins);
+      if (admins === 0) return { error: "Chưa có tài khoản quản trị. Đặt ADMIN_PASSWORD (và ADMIN_EMAIL nếu muốn) trong biến môi trường rồi khởi động lại website." };
+    }
     const n = (a?.n ?? 0) + 1;
     attempts.set(email, { n, until: n >= 5 ? Date.now() + 10 * 60_000 : 0 });
     return { error: "Email hoặc mật khẩu không đúng." };
   }
   attempts.delete(email);
-  await createSession({ id: user.id, email: user.email, name: user.name });
+  if (!(await createSession({ id: user.id, email: user.email, name: user.name }))) return { error: MISSING_SECRET_MESSAGE };
   redirect(next.startsWith("/admin") ? next : "/admin");
 }
 

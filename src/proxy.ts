@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { jwtVerify } from "jose";
+import { authSecret } from "@/lib/secret";
 
 // Chặn khu vực quản trị khi chưa đăng nhập (kiểm tra lại lần nữa trong từng action).
 export async function proxy(req: NextRequest) {
@@ -7,8 +8,8 @@ export async function proxy(req: NextRequest) {
   if (pathname.startsWith("/admin/dang-nhap")) return NextResponse.next();
 
   const token = req.cookies.get("thth_admin")?.value;
-  const secret = new TextEncoder().encode(process.env.AUTH_SECRET ?? "dev-only-secret-change-me-in-production-please");
-  if (token) {
+  const secret = authSecret();
+  if (token && secret) {
     try {
       await jwtVerify(token, secret);
       return NextResponse.next();
