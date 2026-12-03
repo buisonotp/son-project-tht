@@ -6,6 +6,9 @@ import { getDb, schema } from "@/db";
 import { AdminTitle, Badge, Notice, Panel } from "@/components/admin/ui";
 import { categoryLabel } from "@/config/site";
 import { vnd } from "@/lib/format";
+import { Pencil } from "lucide-react";
+import { DeleteButton } from "@/components/admin/DeleteButton";
+import { deleteProduct } from "@/app/actions/admin";
 
 export const metadata = { title: "Sản phẩm" };
 
@@ -23,13 +26,14 @@ export default async function AdminProducts({ searchParams }: PageProps<"/admin/
       {sp.saved && <Notice>Đã lưu sản phẩm.</Notice>}
       {sp.deleted && <Notice>Đã xóa sản phẩm.</Notice>}
       <Panel className="overflow-x-auto">
-        <table className="w-full min-w-[720px] text-left text-[0.95rem]">
+        <table className="w-full min-w-[860px] text-left text-[0.95rem]">
           <thead className="border-b border-line text-sm text-muted">
             <tr>
               <th className="px-5 py-3 font-medium">Sản phẩm</th>
               <th className="px-5 py-3 font-medium">Danh mục</th>
               <th className="px-5 py-3 font-medium">Giá</th>
               <th className="px-5 py-3 font-medium">Trạng thái</th>
+              <th className="px-5 py-3 text-right font-medium">Thao tác</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
@@ -59,6 +63,18 @@ export default async function AdminProducts({ searchParams }: PageProps<"/admin/
                 <td className="space-x-1 px-5 py-3">
                   {p.inStock ? <Badge tone="green">Còn hàng</Badge> : <Badge tone="red">Hết hàng</Badge>}
                   {p.featured && <Badge tone="yellow">Nổi bật</Badge>}
+                </td>
+                <td className="px-5 py-3">
+                  <div className="flex items-center justify-end gap-1">
+                    <Link
+                      href={`/admin/san-pham/${p.id}`}
+                      aria-label={`Sửa ${p.name}`}
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-leaf hover:bg-mist"
+                    >
+                      <Pencil size={16} aria-hidden /> Sửa
+                    </Link>
+                    <DeleteButton action={deleteProduct} id={p.id} what="sản phẩm" name={p.name} compact />
+                  </div>
                 </td>
               </tr>
             ))}
