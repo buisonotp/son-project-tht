@@ -26,7 +26,7 @@ export default async function AdminPosts({ searchParams }: PageProps<"/admin/bai
         {rows.length === 0 ? (
           <p className="p-6 text-muted">Chưa có bài viết. Bấm “Viết bài mới” để bắt đầu.</p>
         ) : (
-          <table className="w-full min-w-[820px] text-left text-[0.95rem]">
+          <table className="rtable w-full md:min-w-[820px] text-left text-[0.95rem]">
             <thead className="border-b border-line text-sm text-muted">
               <tr>
                 <th className="px-5 py-3 font-medium">Tiêu đề</th>

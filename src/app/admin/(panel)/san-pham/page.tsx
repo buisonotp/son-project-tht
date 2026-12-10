@@ -26,7 +26,7 @@ export default async function AdminProducts({ searchParams }: PageProps<"/admin/
       {sp.saved && <Notice>Đã lưu sản phẩm.</Notice>}
       {sp.deleted && <Notice>Đã xóa sản phẩm.</Notice>}
       <Panel className="overflow-x-auto">
-        <table className="w-full min-w-[860px] text-left text-[0.95rem]">
+        <table className="rtable w-full md:min-w-[860px] text-left text-[0.95rem]">
           <thead className="border-b border-line text-sm text-muted">
             <tr>
               <th className="px-5 py-3 font-medium">Sản phẩm</th>

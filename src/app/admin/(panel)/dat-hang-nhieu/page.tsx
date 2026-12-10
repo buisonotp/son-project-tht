@@ -48,7 +48,7 @@ export default async function AdminBoard({ searchParams }: PageProps<"/admin/dat
           {rows.length === 0 ? (
             <p className="p-6 text-muted">Chưa chọn sản phẩm nào nên trang chủ đang ẩn bảng “Đặt hàng nhiều tuần này”. Thêm sản phẩm ở khung bên cạnh để hiện bảng.</p>
           ) : (
-            <table className="w-full min-w-[640px] text-left text-[0.95rem]">
+            <table className="rtable w-full md:min-w-[640px] text-left text-[0.95rem]">
               <thead className="border-b border-line text-sm text-muted">
                 <tr>
                   <th className="px-5 py-3 font-medium">Thứ tự</th>

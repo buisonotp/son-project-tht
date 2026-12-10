@@ -124,3 +124,33 @@ body {
   .board-row { animation: none; }
   * { transition-duration: 0.01ms !important; }
 }
+
+/* Bảng quản trị trên điện thoại: mỗi dòng thành một thẻ, nút Sửa/Xóa luôn nhìn thấy (không phải cuộn ngang). */
+@media (max-width: 767px) {
+  .rtable thead {
+    display: none;
+  }
+  .rtable,
+  .rtable tbody {
+    display: block;
+  }
+  .rtable tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    padding: 0.85rem 1rem;
+  }
+  .rtable td {
+    display: block;
+    padding: 0 !important;
+  }
+  .rtable td:first-child,
+  .rtable td:last-child {
+    width: 100%;
+  }
+  .rtable td:last-child > .justify-end {
+    justify-content: flex-start;
+    margin-left: -0.75rem;
+  }
+}
