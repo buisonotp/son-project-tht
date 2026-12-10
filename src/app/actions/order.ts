@@ -7,6 +7,7 @@ import type { OrderItem } from "@/db/schema";
 import { site } from "@/config/site";
 import { deliveryDateVi, effectivePrice, MAX_DELIVERY_DAYS, vnd, ymdVN } from "@/lib/format";
 import { esc, sendMail } from "@/lib/mail";
+import { rateLimit, TOO_MANY } from "@/lib/rate-limit";
 import { paymentLabel, paymentMethods } from "@/lib/payments";
 import { createPaymentUrl } from "@/lib/gateways";
 
@@ -39,7 +40,7 @@ function newCode() {
   const d = new Date();
   const ymd = `${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const rand = Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => alphabet[b % alphabet.length]).join("");
+  const rand = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => alphabet[b % alphabet.length]).join("");
   return `THT${ymd}${rand}`;
 }
 
@@ -47,6 +48,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
   const parsed = Checkout.safeParse(input);
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Thông tin chưa hợp lệ." };
   const d = parsed.data;
+  if (!(await rateLimit("order", 10, 10 * 60_000))) return { ok: false, error: TOO_MANY };
 
   const method = paymentMethods.find((m) => m.id === d.paymentMethod);
   if (!method?.enabled) return { ok: false, error: "Phương thức thanh toán này chưa được hỗ trợ." };

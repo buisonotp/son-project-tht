@@ -12,6 +12,12 @@ import { paymentLabel, vietQrUrl } from "@/lib/payments";
 
 export const metadata: Metadata = { title: "Đặt hàng thành công", robots: { index: false } };
 
+/** Ai có link đơn cũng xem được trang này: che bớt số điện thoại. "0901 234 567" -> "090****567" */
+const maskPhone = (p: string) => {
+  const d = p.replace(/D/g, "");
+  return d.length > 6 ? `${d.slice(0, 3)}${"*".repeat(d.length - 6)}${d.slice(-3)}` : p;
+};
+
 export default async function OrderDonePage({ params }: PageProps<"/dat-hang/[code]">) {
   await connection();
   const { code } = await params;
@@ -26,7 +32,7 @@ export default async function OrderDonePage({ params }: PageProps<"/dat-hang/[co
       <CheckCircle2 size={44} className="text-leaf" aria-hidden />
       <h1 className="display mt-5 text-[clamp(2.4rem,5vw,3.8rem)] font-extrabold text-leaf">Cảm ơn {o.customerName}, đơn hàng đã được ghi nhận</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted">
-        Mã đơn <b className="text-ink">{o.code}</b>. Nhân viên sẽ gọi số {o.phone} để xác nhận trong ít phút. Cần thay đổi đơn, hãy gọi{" "}
+        Mã đơn <b className="text-ink">{o.code}</b>. Nhân viên sẽ gọi số {maskPhone(o.phone)} để xác nhận trong ít phút. Cần thay đổi đơn, hãy gọi{" "}
         <a href={telHref} className="font-semibold text-leaf underline">
           {site.phone}
         </a>

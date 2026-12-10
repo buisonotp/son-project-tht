@@ -3,7 +3,7 @@ import Image from "@/components/ui/Img";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { marked } from "marked";
+import { renderMarkdown } from "@/lib/markdown";
 import { dateVi } from "@/lib/format";
 import { getPost, listPosts } from "@/lib/queries";
 
@@ -18,7 +18,7 @@ export default async function PostPage({ params }: PageProps<"/bai-viet/[slug]">
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) notFound();
-  const html = await marked.parse(post.content);
+  const html = await renderMarkdown(post.content);
   const more = (await listPosts(4)).filter((p) => p.id !== post.id).slice(0, 3);
 
   return (

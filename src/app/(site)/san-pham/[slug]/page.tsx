@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "@/components/ui/Img";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { marked } from "marked";
+import { renderMarkdown } from "@/lib/markdown";
 import { MapPin, Snowflake, Truck, RefreshCcw } from "lucide-react";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { AddToCartButton } from "@/components/product/AddToCartButton";
@@ -24,7 +24,7 @@ export default async function ProductPage({ params }: PageProps<"/san-pham/[slug
   if (!p) notFound();
   const related = await relatedProducts(p.category, p.id);
   const price = effectivePrice(p);
-  const html = await marked.parse(p.description || "");
+  const html = await renderMarkdown(p.description || "");
 
   return (
     <>

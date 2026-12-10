@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { marked } from "marked";
+import DOMPurify from "dompurify";
 import { savePost, type FormState } from "@/app/actions/admin";
 import type { Post } from "@/db/schema";
 import { ImageField } from "./ImageField";
@@ -60,7 +61,7 @@ export function PostForm({ p }: { p?: Post }) {
             className={`${input} font-mono text-sm leading-relaxed ${tab === "write" ? "" : "hidden"}`}
           />
           {tab === "preview" && (
-            <div className="prose-thth mt-1.5 min-h-[20rem] rounded-md border border-line p-5" dangerouslySetInnerHTML={{ __html: marked.parse(content, { async: false }) }} />
+            <div className="prose-thth mt-1.5 min-h-[20rem] rounded-md border border-line p-5" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(content, { async: false })) }} />
           )}
           <p className="mt-2 text-xs text-muted">
             Markdown: <code>## Tiêu đề</code>, <code>**chữ đậm**</code>, <code>- danh sách</code>, <code>&gt; trích dẫn</code>, <code>[liên kết](https://...)</code>,{" "}

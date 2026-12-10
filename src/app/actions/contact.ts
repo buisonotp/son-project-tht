@@ -4,6 +4,7 @@ import { z } from "zod";
 import { eq } from "drizzle-orm";
 import { getDb, schema } from "@/db";
 import { esc, sendMail } from "@/lib/mail";
+import { rateLimit, TOO_MANY } from "@/lib/rate-limit";
 
 const Contact = z.object({
   name: z.string().trim().min(2, "Vui lòng nhập họ tên.").max(80),
@@ -26,6 +27,7 @@ export async function submitContact(_: ContactState, fd: FormData): Promise<Cont
     return { error: parsed.error.issues[0]?.message ?? "Thông tin chưa hợp lệ.", fields: raw };
   }
   const d = parsed.data;
+  if (!(await rateLimit("contact", 5, 10 * 60_000))) return { error: TOO_MANY, fields: raw };
   const db = await getDb();
   const [row] = await db
     .insert(schema.contacts)

@@ -8,6 +8,7 @@ import { z } from "zod";
 import { getDb, schema } from "@/db";
 import { createSession, destroySession, requireAdmin } from "@/lib/auth";
 import { MISSING_SECRET_MESSAGE } from "@/lib/secret";
+import { rateLimit } from "@/lib/rate-limit";
 import { slugify } from "@/lib/format";
 import { categories } from "@/config/site";
 
@@ -23,6 +24,8 @@ export async function login(_: FormState, fd: FormData): Promise<FormState> {
 
   const a = attempts.get(email);
   if (a && a.until > Date.now()) return { error: "Đăng nhập sai quá nhiều lần. Thử lại sau 10 phút." };
+  // Thêm giới hạn theo IP: chặn dò mật khẩu bằng cách đổi email liên tục
+  if (!(await rateLimit("login", 20, 10 * 60_000))) return { error: "Đăng nhập sai quá nhiều lần. Thử lại sau 10 phút." };
 
   const db = await getDb();
   const [user] = await db.select().from(schema.admins).where(eq(schema.admins.email, email)).limit(1);
