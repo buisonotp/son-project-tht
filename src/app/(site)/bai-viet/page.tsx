@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogBase } from "@/config/site";
 import Image from "@/components/ui/Img";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -7,8 +8,10 @@ import { dateVi } from "@/lib/format";
 import { listPosts } from "@/lib/queries";
 
 export const metadata: Metadata = {
-  title: "Bài viết",
-  description: "Mẹo chọn thực phẩm, công thức nấu ăn và tin tức từ Thiên Hưng Thịnh.",
+  title: "Bài viết & kinh nghiệm chọn thực phẩm",
+  description: "Mẹo chọn và bảo quản rau củ, thịt, cá tươi, công thức nấu ăn và tin tức hoạt động của Thiên Hưng Thịnh tại Biên Hòa, Đồng Nai.",
+  alternates: { canonical: "/bai-viet" },
+  openGraph: { ...ogBase, url: "/bai-viet", title: "Bài viết & kinh nghiệm chọn thực phẩm", description: "Mẹo chọn và bảo quản rau củ, thịt, cá tươi, công thức nấu ăn và tin tức hoạt động của Thiên Hưng Thịnh tại Biên Hòa, Đồng Nai." },
 };
 
 export default async function PostsPage() {
@@ -24,7 +27,7 @@ export default async function PostsPage() {
         {first && (
           <article className="grid items-center gap-8 lg:grid-cols-12">
             <Link href={`/bai-viet/${first.slug}`} className="relative block aspect-[16/10] overflow-hidden rounded-lg bg-mist lg:col-span-7">
-              {first.cover && <Image src={first.cover} alt="" fill priority sizes="(min-width:1024px) 58vw, 100vw" className="object-cover" />}
+              {first.cover && <Image src={first.cover} alt={first.title} fill priority sizes="(min-width:1024px) 58vw, 100vw" className="object-cover" />}
             </Link>
             <div className="lg:col-span-5">
               <p className="text-sm text-muted">
@@ -48,7 +51,7 @@ export default async function PostsPage() {
               <article key={p.id}>
                 <Link href={`/bai-viet/${p.slug}`} className="group block">
                   <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-mist">
-                    {p.cover && <Image src={p.cover} alt="" fill sizes="(min-width:1024px) 33vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />}
+                    {p.cover && <Image src={p.cover} alt={p.title} fill sizes="(min-width:1024px) 33vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />}
                   </div>
                   <p className="mt-4 text-sm text-muted">
                     {p.category}, {dateVi(p.publishedAt)}

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "@/components/ui/Img";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -6,10 +7,18 @@ import { MarketBoard } from "@/components/home/MarketBoard";
 import { ProductCard } from "@/components/product/ProductCard";
 import { CertBadge, certifications } from "@/components/certs/Certs";
 import { ZaloIcon } from "@/components/layout/FloatingContact";
-import { categories, site, telHref, zaloHref } from "@/config/site";
+import { categories, site, telHref, zaloHref, ogBase } from "@/config/site";
 import { img, photos } from "@/db/seed-data";
 import { dateVi } from "@/lib/format";
 import { homeBoard, listPosts, listProducts } from "@/lib/queries";
+
+export const metadata: Metadata = {
+  title: { absolute: "Thiên Hưng Thịnh – Thực phẩm tươi sống tại Biên Hòa, Đồng Nai" },
+  description:
+    "Thiên Hưng Thịnh phân phối rau củ quả, trái cây, thịt, cá, hải sản tươi sống và cung cấp thực phẩm cho suất ăn công nghiệp tại Biên Hòa, Đồng Nai từ năm 2012.",
+  alternates: { canonical: "/" },
+  openGraph: { ...ogBase, url: "/" },
+};
 
 const categoryPhotos: Record<string, string> = {
   "rau-cu-qua": photos.vegPile,
@@ -115,7 +124,7 @@ export default async function HomePage() {
             >
               <Image
                 src={img(categoryPhotos[c.slug], i === 0 ? 1400 : 900)}
-                alt=""
+                alt={`${c.label} tươi tại Thiên Hưng Thịnh`}
                 fill
                 sizes={i === 0 ? "(min-width:1024px) 55vw, 100vw" : "(min-width:1024px) 40vw, 50vw"}
                 className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-[1.03]"
@@ -239,7 +248,7 @@ export default async function HomePage() {
                 <article key={p.id}>
                   <Link href={`/bai-viet/${p.slug}`} className="group block">
                     <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-mist">
-                      {p.cover && <Image src={p.cover} alt="" fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />}
+                      {p.cover && <Image src={p.cover} alt={p.title} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />}
                     </div>
                     <p className="mt-4 text-sm text-muted">
                       {p.category}, {dateVi(p.publishedAt)}

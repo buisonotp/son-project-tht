@@ -4,13 +4,27 @@ import { connection } from "next/server";
 import { Search } from "lucide-react";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { ProductCard } from "@/components/product/ProductCard";
-import { categories, categoryLabel } from "@/config/site";
+import { categories, categoryLabel, ogBase } from "@/config/site";
 import { listProducts } from "@/lib/queries";
 
-export const metadata: Metadata = {
-  title: "Sản phẩm",
-  description: "Rau củ quả, trái cây, thịt tươi, cá và hải sản giao trong ngày tại Biên Hòa, Đồng Nai.",
-};
+export async function generateMetadata({ searchParams }: PageProps<"/san-pham">): Promise<Metadata> {
+  const sp = await searchParams;
+  const cat = typeof sp["danh-muc"] === "string" && categories.some((c) => c.slug === sp["danh-muc"]) ? sp["danh-muc"] : undefined;
+  const hasQuery = typeof sp.q === "string" && sp.q.trim() !== "";
+  const title = cat ? `${categoryLabel(cat)} giao trong ngày tại Biên Hòa, Đồng Nai` : "Thực phẩm tươi sống: rau củ, trái cây, thịt, cá";
+  const description = cat
+    ? `Mua ${categoryLabel(cat).toLowerCase()} rõ nguồn gốc tại Thiên Hưng Thịnh. Giao trong ngày ở Biên Hòa, Đồng Nai, giá sỉ cho bếp ăn và nhà hàng.`
+    : "Rau củ quả, trái cây, thịt tươi, cá và hải sản rõ nguồn gốc, giao trong ngày tại Biên Hòa, Đồng Nai. Giá sỉ cho bếp ăn công nghiệp, nhà hàng.";
+  const url = cat ? `/san-pham?danh-muc=${cat}` : "/san-pham";
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { ...ogBase, url, title, description },
+    // Trang kết quả tìm kiếm: không cho Google lập chỉ mục (tránh nội dung trùng lặp)
+    robots: hasQuery ? { index: false, follow: true } : undefined,
+  };
+}
 
 export default async function ProductsPage({ searchParams }: PageProps<"/san-pham">) {
   await connection();

@@ -4,11 +4,13 @@ import Link from "next/link";
 import { Phone } from "lucide-react";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { img, photos } from "@/db/seed-data";
-import { site, telHref } from "@/config/site";
+import { site, telHref, ogBase } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Dịch vụ",
-  description: "Cung cấp thực phẩm cho suất ăn công nghiệp, phân phối sỉ cho nhà hàng, cơ sở chế biến và giao hàng cho gia đình tại Đồng Nai.",
+  title: "Cung cấp thực phẩm cho bếp ăn công nghiệp Đồng Nai",
+  description: "Cung cấp thực phẩm tươi sống cho suất ăn công nghiệp, bếp ăn khu công nghiệp, nhà hàng và gia đình tại Biên Hòa, Đồng Nai. Giao bằng xe công ty trong ngày.",
+  alternates: { canonical: "/dich-vu" },
+  openGraph: { ...ogBase, url: "/dich-vu", title: "Cung cấp thực phẩm cho bếp ăn công nghiệp Đồng Nai", description: "Cung cấp thực phẩm tươi sống cho suất ăn công nghiệp, bếp ăn khu công nghiệp, nhà hàng và gia đình tại Biên Hòa, Đồng Nai. Giao bằng xe công ty trong ngày." },
 };
 
 const services = [

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogBase } from "@/config/site";
 import Image from "@/components/ui/Img";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,11 +7,27 @@ import { connection } from "next/server";
 import { renderMarkdown } from "@/lib/markdown";
 import { dateVi } from "@/lib/format";
 import { getPost, listPosts } from "@/lib/queries";
+import { articleLd, breadcrumbLd, JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata({ params }: PageProps<"/bai-viet/[slug]">): Promise<Metadata> {
   const p = await getPost((await params).slug);
   if (!p) return { title: "Không tìm thấy bài viết" };
-  return { title: p.title, description: p.excerpt, openGraph: { type: "article", images: p.cover ? [p.cover] : [] } };
+  return {
+    title: p.title,
+    description: p.excerpt.slice(0, 160),
+    alternates: { canonical: `/bai-viet/${p.slug}` },
+    openGraph: {
+      ...ogBase,
+      type: "article",
+      title: p.title,
+      description: p.excerpt,
+      url: `/bai-viet/${p.slug}`,
+      publishedTime: new Date(p.publishedAt).toISOString(),
+      modifiedTime: new Date(p.updatedAt).toISOString(),
+      section: p.category,
+      ...(p.cover ? { images: [{ url: p.cover, alt: p.title }] } : {}),
+    },
+  };
 }
 
 export default async function PostPage({ params }: PageProps<"/bai-viet/[slug]">) {
@@ -23,6 +40,8 @@ export default async function PostPage({ params }: PageProps<"/bai-viet/[slug]">
 
   return (
     <article>
+      <JsonLd data={articleLd(post)} />
+      <JsonLd data={breadcrumbLd([{ name: "Bài viết", path: "/bai-viet" }, { name: post.title, path: `/bai-viet/${post.slug}` }])} />
       <header className="mx-auto max-w-4xl px-6 pt-12 pb-10">
         <nav aria-label="Breadcrumb" className="text-sm text-muted">
           <Link href="/bai-viet" className="hover:text-leaf">
@@ -37,7 +56,7 @@ export default async function PostPage({ params }: PageProps<"/bai-viet/[slug]">
       {post.cover && (
         <div className="mx-auto max-w-6xl px-6">
           <div className="relative aspect-[16/8] overflow-hidden rounded-lg bg-mist">
-            <Image src={post.cover} alt="" fill priority sizes="(min-width:1152px) 1100px, 100vw" className="object-cover" />
+            <Image src={post.cover} alt={post.title} fill priority sizes="(min-width:1152px) 1100px, 100vw" className="object-cover" />
           </div>
         </div>
       )}

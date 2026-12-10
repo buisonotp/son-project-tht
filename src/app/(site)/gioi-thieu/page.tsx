@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageIntro } from "@/components/ui/PageIntro";
-import { site } from "@/config/site";
+import { site, ogBase } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Giới thiệu",
-  description: "Công ty TNHH MTV Thực phẩm Thiên Hưng Thịnh: sứ mệnh, tầm nhìn, giá trị cốt lõi và cơ sở vật chất tại Biên Hòa, Đồng Nai.",
+  title: { absolute: "Giới thiệu Công ty TNHH MTV Thực phẩm Thiên Hưng Thịnh" },
+  description: "Công ty TNHH MTV Thực phẩm Thiên Hưng Thịnh: hơn 10 năm phân phối thực phẩm tươi sống tại Biên Hòa, Đồng Nai, khu sơ chế riêng theo quy trình HACCP.",
+  alternates: { canonical: "/gioi-thieu" },
+  openGraph: { ...ogBase, url: "/gioi-thieu", title: "Giới thiệu Công ty Thực phẩm Thiên Hưng Thịnh", description: "Công ty TNHH MTV Thực phẩm Thiên Hưng Thịnh: hơn 10 năm phân phối thực phẩm tươi sống tại Biên Hòa, Đồng Nai, khu sơ chế riêng theo quy trình HACCP." },
 };
 
 const mission = [

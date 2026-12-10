@@ -7,14 +7,22 @@ import { MapPin, Snowflake, Truck, RefreshCcw } from "lucide-react";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { AddToCartButton } from "@/components/product/AddToCartButton";
 import { ProductCard } from "@/components/product/ProductCard";
-import { categoryLabel, site } from "@/config/site";
+import { categoryLabel, site, ogBase } from "@/config/site";
 import { effectivePrice, vnd } from "@/lib/format";
 import { getProduct, relatedProducts } from "@/lib/queries";
+import { breadcrumbLd, JsonLd, productLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata({ params }: PageProps<"/san-pham/[slug]">): Promise<Metadata> {
   const p = await getProduct((await params).slug);
   if (!p) return { title: "Không tìm thấy sản phẩm" };
-  return { title: p.name, description: p.shortDesc, openGraph: { images: p.image ? [p.image] : [] } };
+  const description = (p.shortDesc || `${p.name} tươi, ${p.origin ? "nguồn gốc " + p.origin + ", " : ""}giao trong ngày tại ${site.area}.`).slice(0, 160);
+  const title = `${p.name} giá ${vnd(effectivePrice(p))}/${p.unit}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: `/san-pham/${p.slug}` },
+    openGraph: { ...ogBase, title, description, url: `/san-pham/${p.slug}`, ...(p.image ? { images: [{ url: p.image, alt: p.name }] } : {}) },
+  };
 }
 
 export default async function ProductPage({ params }: PageProps<"/san-pham/[slug]">) {
@@ -28,6 +36,14 @@ export default async function ProductPage({ params }: PageProps<"/san-pham/[slug
 
   return (
     <>
+      <JsonLd data={productLd(p)} />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Sản phẩm", path: "/san-pham" },
+          { name: categoryLabel(p.category), path: `/san-pham?danh-muc=${p.category}` },
+          { name: p.name, path: `/san-pham/${p.slug}` },
+        ])}
+      />
       <PageIntro
         title={p.name}
         crumbs={[

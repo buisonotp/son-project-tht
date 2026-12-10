@@ -3,11 +3,13 @@ import { FileText, Mail, MapPin, Phone } from "lucide-react";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ZaloIcon } from "@/components/layout/FloatingContact";
-import { site, telHref, zaloHref } from "@/config/site";
+import { site, telHref, zaloHref, ogBase } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Liên hệ",
-  description: "Gọi điện, nhắn Zalo hoặc gửi tin nhắn cho Thiên Hưng Thịnh.",
+  title: "Liên hệ đặt thực phẩm – Hotline 0986 556 729",
+  description: "Đặt rau củ, thịt, cá tươi và báo giá sỉ: gọi 0986 556 729, nhắn Zalo hoặc ghé A726B, Tổ 17A, KP1, P. Long Bình, TP. Biên Hòa, Đồng Nai.",
+  alternates: { canonical: "/lien-he" },
+  openGraph: { ...ogBase, url: "/lien-he", title: "Liên hệ đặt thực phẩm – Hotline 0986 556 729", description: "Đặt rau củ, thịt, cá tươi và báo giá sỉ: gọi 0986 556 729, nhắn Zalo hoặc ghé A726B, Tổ 17A, KP1, P. Long Bình, TP. Biên Hòa, Đồng Nai." },
 };
 
 export default async function ContactPage({ searchParams }: PageProps<"/lien-he">) {

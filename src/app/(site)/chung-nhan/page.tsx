@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { ogBase } from "@/config/site";
 import Image from "next/image";
 import Link from "next/link";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { certifications } from "@/components/certs/Certs";
 
 export const metadata: Metadata = {
-  title: "Chứng nhận",
-  description: "Chứng nhận HACCP, bảo hiểm trách nhiệm sản phẩm và giấy đăng ký doanh nghiệp của Thiên Hưng Thịnh.",
+  title: "Chứng nhận HACCP & an toàn thực phẩm",
+  description: "Chứng nhận HACCP (TCVN 5603:2008) do IQS cấp, bảo hiểm trách nhiệm sản phẩm và giấy đăng ký doanh nghiệp số 3602798416 của Thiên Hưng Thịnh.",
+  alternates: { canonical: "/chung-nhan" },
+  openGraph: { ...ogBase, url: "/chung-nhan", title: "Chứng nhận HACCP & an toàn thực phẩm", description: "Chứng nhận HACCP (TCVN 5603:2008) do IQS cấp, bảo hiểm trách nhiệm sản phẩm và giấy đăng ký doanh nghiệp số 3602798416 của Thiên Hưng Thịnh." },
 };
 
 const checks = [
@@ -31,7 +34,7 @@ export default function CertificatesPage() {
             <li key={c.number} className="grid gap-6 rounded-lg border border-line bg-white p-6 sm:p-8 md:grid-cols-[13rem_1fr] md:gap-10">
               {c.file ? (
                 <a href={c.file} target="_blank" className="group relative block aspect-[1/1.41] overflow-hidden rounded-md bg-mist ring-1 ring-line" aria-label={`Xem bản scan ${c.name}`}>
-                  <Image src={c.file} alt="" fill sizes="208px" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+                  <Image src={c.file} alt={`Bản scan ${c.name}`} fill sizes="208px" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
                 </a>
               ) : (
                 <div className="flex aspect-[1/1.41] flex-col items-center justify-center rounded-md border-2 border-dashed border-leaf/40 p-4 text-center">

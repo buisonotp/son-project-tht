@@ -10,7 +10,14 @@ export const site = {
   slogan: "Thực Phẩm Vì Sức Khỏe – Food For Your Health",
   description:
     "Thiên Hưng Thịnh phân phối rau củ quả, trái cây, thịt, cá, hải sản tươi sống và cung cấp thực phẩm cho suất ăn công nghiệp tại Biên Hòa, Đồng Nai từ năm 2012.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // Địa chỉ chính thức (dùng cho sitemap, canonical, Open Graph). Khi có tên miền riêng, đặt NEXT_PUBLIC_SITE_URL.
+  // Trên Vercel tự lấy tên miền production (vd son-project-tht.vercel.app) nếu chưa đặt.
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
+  ).replace(/\/$/, ""),
+  geo: { lat: 10.9536635, lng: 106.8853963 }, // theo bản đồ Google của công ty
+  foundedIso: "2012-04-16",
 
   // Liên hệ
   phone: process.env.NEXT_PUBLIC_PHONE ?? "0986 556 729", // hotline
@@ -70,3 +77,12 @@ export function categoryLabel(slug: string) {
 
 export const telHref = `tel:${site.phone.replace(/\s/g, "")}`;
 export const zaloHref = `https://zalo.me/${site.zalo}`;
+
+/** Trường Open Graph chung: trang nào khai báo openGraph riêng thì trải (...) vào để không mất tên site, ngôn ngữ. */
+export const ogBase = {
+  type: "website" as const,
+  locale: "vi_VN",
+  siteName: site.name,
+  // Ảnh mặc định khi chia sẻ lên Facebook/Zalo (1200x630). Trang sản phẩm, bài viết dùng ảnh riêng.
+  images: [{ url: "/og-default.jpg", width: 1200, height: 630, alt: "Thiên Hưng Thịnh – Thực phẩm tươi sống tại Biên Hòa, Đồng Nai" }],
+};
