@@ -18,15 +18,28 @@ type Db = LibSQLDatabase<typeof schema>;
 
 const g = globalThis as unknown as { __ththDb?: Db; __ththReady?: Promise<void>; __ththClient?: Client };
 
+/** CSDL từ xa (Turso). Hỗ trợ cả tên biến do tích hợp Turso trên Vercel Marketplace tự tạo. */
+function remoteDb() {
+  const url = (process.env.DATABASE_URL || process.env.TURSO_DATABASE_URL)?.trim();
+  const authToken = (process.env.DATABASE_AUTH_TOKEN || process.env.TURSO_AUTH_TOKEN)?.trim();
+  return url ? { url, authToken } : null;
+}
+
+/** true khi chạy trên Vercel mà chưa có CSDL lâu dài: mọi thay đổi chỉ tạm thời, mất khi máy chủ đổi. */
+export function isTemporaryDb() {
+  return Boolean(process.env.VERCEL) && !remoteDb();
+}
+
 function client() {
   if (!g.__ththClient) {
-    let url = process.env.DATABASE_URL;
+    const remote = remoteDb();
+    let url = remote?.url;
     if (!url) {
       const dir = dataDir();
       mkdirSync(dir, { recursive: true });
       url = "file:" + path.join(dir, "thienhungthinh.db").replace(/\\/g, "/");
     }
-    g.__ththClient = createClient({ url, authToken: process.env.DATABASE_AUTH_TOKEN });
+    g.__ththClient = createClient({ url, authToken: remote?.authToken });
   }
   return g.__ththClient;
 }

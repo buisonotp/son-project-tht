@@ -5,6 +5,7 @@ import { Logo } from "@/components/brand/Logo";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { logout } from "@/app/actions/admin";
 import { requireAdmin } from "@/lib/auth";
+import { isTemporaryDb } from "@/db";
 
 export const metadata: Metadata = { title: { default: "Quản trị", template: "%s | Quản trị" }, robots: { index: false } };
 
@@ -35,6 +36,12 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             </button>
           </form>
         </header>
+        {isTemporaryDb() && (
+          <div role="alert" className="border-b border-chili/30 bg-chili/10 px-6 py-3 text-[0.95rem] text-chili">
+            <b>Chưa kết nối cơ sở dữ liệu lâu dài.</b> Trên Vercel, các thay đổi (thêm, sửa, xóa sản phẩm, bài viết, đơn hàng) chỉ lưu tạm và sẽ
+            mất khi tải lại trang. Hãy kết nối Turso trong Vercel: Storage → Create Database → Turso, rồi Redeploy.
+          </div>
+        )}
         <div className="px-5 py-8 sm:px-8 lg:px-10">{children}</div>
       </div>
     </div>
