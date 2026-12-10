@@ -36,8 +36,8 @@ export default async function AdminBoard({ searchParams }: PageProps<"/admin/dat
     <>
       <AdminTitle title="Đặt hàng nhiều tuần này">
         <p className="mt-1 max-w-2xl text-muted">
-          Chọn sản phẩm hiện trong bảng “Đặt hàng nhiều tuần này” trên trang chủ. Trang chủ hiện {SHOWN} dòng đầu còn hàng. Khi danh sách trống, bảng tự xếp
-          hạng theo số lượng khách đặt trên website trong 7 ngày qua.
+          Chọn sản phẩm hiện trong bảng “Đặt hàng nhiều tuần này” trên trang chủ. Trang chủ hiện {SHOWN} dòng đầu còn hàng, đúng
+          thứ tự bên dưới. Khi danh sách trống, trang chủ ẩn bảng này.
         </p>
       </AdminTitle>
       {sp.saved && <Notice>Đã lưu.</Notice>}
@@ -46,7 +46,7 @@ export default async function AdminBoard({ searchParams }: PageProps<"/admin/dat
       <div className="grid items-start gap-8 xl:grid-cols-3">
         <Panel className="overflow-x-auto xl:col-span-2">
           {rows.length === 0 ? (
-            <p className="p-6 text-muted">Chưa chọn sản phẩm nào, trang chủ đang tự xếp hạng theo đơn hàng. Thêm sản phẩm ở khung bên cạnh để tự chọn.</p>
+            <p className="p-6 text-muted">Chưa chọn sản phẩm nào nên trang chủ đang ẩn bảng “Đặt hàng nhiều tuần này”. Thêm sản phẩm ở khung bên cạnh để hiện bảng.</p>
           ) : (
             <table className="w-full min-w-[640px] text-left text-[0.95rem]">
               <thead className="border-b border-line text-sm text-muted">

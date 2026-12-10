@@ -98,9 +98,11 @@ export default async function HomePage() {
             <div className="relative aspect-[4/3] overflow-hidden rounded-lg sm:aspect-[5/4] lg:ml-10 lg:aspect-[4/5]">
               <Image src={img(photos.marketStall, 1400)} alt="Quầy rau củ quả tươi buổi sáng" fill priority sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
             </div>
-            <div className="relative z-10 -mt-24 px-0 sm:px-8 lg:absolute lg:bottom-[-2.5rem] lg:left-[-3rem] lg:mt-0 lg:w-[25rem] lg:px-0">
-              <MarketBoard items={top} />
-            </div>
+            {top.length > 0 && (
+              <div className="relative z-10 -mt-24 px-0 sm:px-8 lg:absolute lg:bottom-[-2.5rem] lg:left-[-3rem] lg:mt-0 lg:w-[25rem] lg:px-0">
+                <MarketBoard items={top} />
+              </div>
+            )}
           </div>
         </div>
       </section>

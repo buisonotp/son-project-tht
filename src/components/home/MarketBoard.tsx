@@ -2,13 +2,13 @@ import Link from "next/link";
 import type { Product } from "@/db/schema";
 import { effectivePrice, qtyUnit, vnd } from "@/lib/format";
 
-/** "Đặt hàng nhiều tuần này": điểm nhấn của trang chủ, xếp hạng theo đơn hàng 7 ngày qua. */
+/** "Đặt hàng nhiều tuần này": điểm nhấn của trang chủ, nội dung do quản trị chọn ở /admin/dat-hang-nhieu. */
 export function MarketBoard({ items }: { items: { product: Product; ordered: number }[] }) {
   return (
     <div className="relative rounded-lg bg-night p-5 text-rice shadow-[0_30px_60px_-30px_rgba(16,41,28,.8)] sm:p-7">
       <div className="flex items-baseline justify-between gap-4 border-b border-dashed border-white/20 pb-4">
         <h2 className="display text-2xl font-bold text-turmeric">Đặt hàng nhiều tuần này</h2>
-        <span className="text-sm whitespace-nowrap text-mist/70">7 ngày qua</span>
+        <span className="text-sm whitespace-nowrap text-mist/70">Tuần này</span>
       </div>
       <ol>
         {items.map(({ product: p, ordered }, i) => {
@@ -30,7 +30,6 @@ export function MarketBoard({ items }: { items: { product: Product; ordered: num
           );
         })}
       </ol>
-      <p className="mt-4 text-[0.8rem] text-mist/60">Xếp hạng theo số lượng khách đặt trên website trong 7 ngày gần nhất.</p>
     </div>
   );
 }
